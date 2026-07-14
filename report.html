@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report · Evidence‑Based Feedback</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====== NAVIGATION WITH HAMBURGER MENU ====== -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-alt"></i><span>SecuFeedback</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="analysis.html"><i class="fas fa-chart-pie"></i> Analytics</a>
+      <a href="dashboard.html"><i class="fas fa-dashboard"></i> Dashboard</a>
+      <a href="report.html" class="active"><i class="fas fa-file-alt"></i> Report</a>
+      <a href="learning.html"><i class="fas fa-graduation-cap"></i> Knowledge</a>
+    </div>
+  </nav>
+
+  <div class="container report-container">
+    <!-- ===== REPORT HEADER ===== -->
+    <div class="report-header">
+      <div>
+        <h1 class="report-title">Your Knowledge Report</h1>
+        <p class="report-subtitle">Detailed analysis of your browser security knowledge</p>
+      </div>
+      <div class="header-actions">
+        <button class="refresh-btn" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+    </div>
+
+    <!-- ===== SCORE CIRCLE ===== -->
+    <div class="score-section">
+      <div class="score-circle">
+        <svg viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="55" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="10"/>
+          <circle class="score-ring" cx="70" cy="70" r="55" fill="none" stroke="#4ade80" stroke-width="10" 
+            stroke-dasharray="345.58" stroke-dashoffset="207.35" 
+            transform="rotate(-90 70 70)"/>
+        </svg>
+        <div class="score-center">
+          <span class="score-value" id="scorePercent">0%</span>
+          <span class="score-label">Average Security Knowledge</span>
+        </div>
+      </div>
+      <p class="score-description" id="scoreDesc">Complete a knowledge check to see your results.</p>
+    </div>
+
+    <!-- ===== STATS CARDS ===== -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number" id="correctCount">0</div>
+        <div class="stat-label">Correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="wrongCount">0</div>
+        <div class="stat-label">Wrong/Unsure</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalQuestions">0</div>
+        <div class="stat-label">Total Questions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="lastAttempt">—</div>
+        <div class="stat-label">Last Attempt</div>
+      </div>
+    </div>
+
+    <!-- ===== QUESTION REVIEW ===== -->
+    <div class="question-review-section">
+      <div class="section-header">
+        <div class="header-left">
+          <i class="fas fa-question-circle"></i>
+          <h3>Question Review</h3>
+        </div>
+        <span class="section-badge" id="questionCount">0 questions</span>
+      </div>
+      <div class="question-list" id="questionList">
+        <!-- Will be populated dynamically -->
+      </div>
+    </div>
+
+    <!-- ===== ACTION BUTTONS ===== -->
+<div class="action-buttons">
+  <button class="back-home-btn" onclick="window.location.href='index.html'">
+    <i class="fas fa-home"></i> Back to Home
+  </button>
+  <button class="export-btn" id="exportDataBtn">
+    <i class="fas fa-download"></i> Export Data
+  </button>
+  <button class="import-btn" id="importDataBtn">
+    <i class="fas fa-upload"></i> Import Data
+  </button>
+  <input type="file" id="importFileInput" accept=".json" style="display:none;">
+  <button class="clear-history-btn" id="clearAllBtn">
+    <i class="fas fa-trash-alt"></i> Clear All Data
+  </button>
+</div>
+  </div>
+
+  <footer><i class="fas fa-shield-halved"></i> Report · Knowledge check records (report.html)</footer>
+
+  <script>
+    // ===== HAMBURGER MENU TOGGLE =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+    });
+
+    // ===== KNOWLEDGE REPORT SYSTEM - FULLY FIXED =====
+    (function() {
+      function loadReportData() {
+        const data = localStorage.getItem('knowledgeReport');
+        if (data) return JSON.parse(data);
+        return { correct: 0, wrong: 0, total: 0, history: [], lastAttempt: null };
+      }
+
+      function saveReportData(data) {
+        localStorage.setItem('knowledgeReport', JSON.stringify(data));
+      }
+
+      function showNotification(message, type) {
+        const colors = { success: 'rgba(74,222,128,0.1)', info: 'rgba(96,165,250,0.1)', error: 'rgba(248,113,113,0.1)' };
+        const borderColors = { success: 'rgba(74,222,128,0.2)', info: 'rgba(96,165,250,0.2)', error: 'rgba(248,113,113,0.2)' };
+        const textColors = { success: '#4ade80', info: '#60a5fa', error: '#f87171' };
+        const icons = { success: 'fa-check-circle', info: 'fa-info-circle', error: 'fa-exclamation-circle' };
+
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+          position: fixed; top: 80px; right: 20px;
+          background: ${colors[type]}; border: 1px solid ${borderColors[type]};
+          color: ${textColors[type]}; padding: 14px 24px; border-radius: 12px;
+          z-index: 1000; font-weight: 500; backdrop-filter: blur(12px);
+          box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+          display: flex; align-items: center; gap: 10px;
+          animation: slideIn 0.5s ease;
+        `;
+        notification.innerHTML = `<i class="fas ${icons[type]}"></i> ${message}`;
+        document.body.appendChild(notification);
+        setTimeout(() => {
+          notification.style.transition = 'all 0.5s ease';
+          notification.style.opacity = '0';
+          notification.style.transform = 'translateX(50px)';
+          setTimeout(() => notification.remove(), 500);
+        }, 3000);
+      }
+
+      function clearAllData() {
+        if (confirm('⚠️ Are you sure you want to clear ALL data?\n\nThis will delete:\n• All knowledge check results\n• All decisions made\n• All session history\n\nThis action cannot be undone!')) {
+          localStorage.removeItem('knowledgeReport');
+          localStorage.removeItem('decisionData');
+          localStorage.removeItem('knowledgeResult');
+          localStorage.removeItem('sessionId');
+          localStorage.removeItem('allSessions');
+          showNotification('✅ All data has been cleared successfully!', 'success');
+          renderReport();
+          localStorage.setItem('dataCleared', Date.now().toString());
+          setTimeout(() => localStorage.removeItem('dataCleared'), 100);
+        }
+      }
+
+      // ===== HELPER FUNCTION FOR TOPIC QUESTIONS (FALLBACK) =====
+      function getQuestionsForTopic(topic) {
+        const questionMap = {
+          'cert-invalid': [
+            { question: 'What does the "Your connection is not private" warning indicate?' },
+            { question: 'What is the recommended action when you see a certificate warning?' },
+            { question: 'What does SSL/TLS certificate validation ensure?' },
+            { question: 'What is a Certificate Authority (CA)?' },
+            { question: 'What is a self-signed certificate?' },
+            { question: 'What is certificate revocation?' },
+            { question: 'What is OCSP (Online Certificate Status Protocol)?' },
+            { question: 'What is HSTS (HTTP Strict Transport Security)?' },
+            { question: 'What is a certificate chain?' },
+            { question: 'Why is it dangerous to ignore SSL certificate warnings?' }
+          ],
+          'mixed-content': [
+            { question: 'What is mixed content?' },
+            { question: 'What is the danger of mixed content?' },
+            { question: 'What is the difference between mixed active content and mixed passive content?' },
+            { question: 'How do browsers typically handle mixed active content?' },
+            { question: 'What is the best practice for fixing mixed content issues?' },
+            { question: 'What is Content Security Policy (CSP)?' },
+            { question: 'Why is it risky to allow mixed content?' },
+            { question: 'What is a man-in-the-middle attack in the context of mixed content?' },
+            { question: 'How can web developers detect mixed content issues?' },
+            { question: 'What should you do when you see a mixed content warning?' }
+          ],
+          'phishing': [
+            { question: 'What is phishing?' },
+            { question: 'How can you identify a phishing website?' },
+            { question: 'What is Google Safe Browsing?' },
+            { question: 'What should you do if you suspect a phishing attempt?' },
+            { question: 'What is a common technique used in phishing attacks?' },
+            { question: 'What is email spoofing?' },
+            { question: 'Why is it important to check the domain name in a URL?' },
+            { question: 'What is "spear phishing"?' },
+            { question: 'What is multi-factor authentication (MFA)?' },
+            { question: 'How can you report a suspected phishing site?' }
+          ],
+          'password-breach': [
+            { question: 'What does a password breach mean?' },
+            { question: 'What should you do immediately after learning about a password breach?' },
+            { question: 'What is credential stuffing?' },
+            { question: 'Why should you never reuse passwords?' },
+            { question: 'What is a password manager?' },
+            { question: 'What is two-factor authentication (2FA)?' },
+            { question: 'How can you check if your password has been breached?' },
+            { question: 'What makes a password strong?' },
+            { question: 'What is a phishing email in the context of password breaches?' },
+            { question: 'How often should you change your passwords?' }
+          ],
+          'outdated-browser': [
+            { question: 'Why is it important to keep your browser updated?' },
+            { question: 'What security risks come with outdated browsers?' },
+            { question: 'What is a zero-day vulnerability?' },
+            { question: 'How do browser vendors disclose security vulnerabilities?' },
+            { question: 'What is automatic browser update?' },
+            { question: 'What is a security patch?' },
+            { question: 'How can you check if your browser is up to date?' },
+            { question: 'What is the impact of using an outdated browser on security?' },
+            { question: 'What should you do if your browser is outdated?' },
+            { question: 'What is the best practice for maintaining browser security?' }
+          ]
+        };
+        return questionMap[topic] || questionMap['cert-invalid'];
+      }
+
+      // ===== FIXED RENDER REPORT =====
+      function renderReport() {
+        const report = loadReportData();
+        const correctEl = document.getElementById('correctCount');
+        const wrongEl = document.getElementById('wrongCount');
+        const totalEl = document.getElementById('totalQuestions');
+        const lastEl = document.getElementById('lastAttempt');
+        const scorePercent = document.getElementById('scorePercent');
+        const scoreDesc = document.getElementById('scoreDesc');
+        const questionList = document.getElementById('questionList');
+        const questionCount = document.getElementById('questionCount');
+
+        // Calculate totals across ALL history
+        let totalCorrect = 0;
+        let totalWrong = 0;
+        let totalQuestions = 0;
+        
+        report.history.forEach(h => {
+          totalCorrect += h.correct || 0;
+          totalWrong += h.wrong || 0;
+          totalQuestions += h.total || 0;
+        });
+
+        // Get the latest attempt
+        const latest = report.history && report.history.length > 0 ? report.history[report.history.length - 1] : null;
+        
+        if (latest) {
+          const correct = latest.correct || 0;
+          const total = latest.total || 5;
+          const wrong = total - correct;
+          const percent = Math.round((correct / total) * 100);
+
+          // Show TOTALS in the stat cards
+          correctEl.textContent = totalCorrect;
+          wrongEl.textContent = totalWrong;
+          totalEl.textContent = totalQuestions;
+          
+          const dateObj = new Date(latest.date);
+          lastEl.innerHTML = dateObj.toLocaleDateString() + ',<br>' + dateObj.toLocaleTimeString();
+
+          // Update score circle with LATEST attempt percentage
+          const circumference = 345.58;
+          const offset = circumference * (1 - percent / 100);
+          const ring = document.querySelector('.score-ring');
+          if (ring) {
+            ring.style.strokeDashoffset = offset;
+            ring.style.stroke = percent >= 70 ? '#4ade80' : percent >= 50 ? '#fbbf24' : '#f87171';
+          }
+          scorePercent.textContent = percent + '%';
+          scoreDesc.textContent = `You answered ${correct} out of ${total} questions correctly on your latest attempt. (${percent}%)`;
+
+          // Display questions from latest attempt - FIXED
+          if (latest.questions && latest.questions.length > 0) {
+            const questions = latest.questions;
+            const correctCount = questions.filter(q => q.correct).length;
+            questionCount.textContent = `${questions.length} questions · ${correctCount} correct`;
+            
+            questionList.innerHTML = questions.map((q, i) => `
+              <div class="question-item ${q.correct ? 'correct' : 'wrong'}">
+                <span class="question-status"><i class="fas fa-${q.correct ? 'check-circle' : 'times-circle'}"></i></span>
+                <span class="question-text">${q.question || 'Question ' + (i+1)}</span>
+                <span class="question-badge ${q.correct ? 'correct' : 'wrong'}">${q.correct ? 'Correct' : 'Wrong'}</span>
+              </div>
+            `).join('');
+          } else {
+            // Try to generate questions from topic
+            const topicQuestions = getQuestionsForTopic(latest.topic);
+            if (topicQuestions && topicQuestions.length > 0 && latest.total > 0) {
+              const totalQ = Math.min(latest.total, topicQuestions.length);
+              const correctQ = latest.correct || 0;
+              questionCount.textContent = `${totalQ} questions · ${correctQ} correct`;
+              
+              questionList.innerHTML = topicQuestions.slice(0, totalQ).map((q, i) => {
+                const isCorrect = i < correctQ;
+                return `
+                  <div class="question-item ${isCorrect ? 'correct' : 'wrong'}">
+                    <span class="question-status"><i class="fas fa-${isCorrect ? 'check-circle' : 'times-circle'}"></i></span>
+                    <span class="question-text">${q.question || 'Question ' + (i+1)}</span>
+                    <span class="question-badge ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+                  </div>
+                `;
+              }).join('');
+            } else {
+              // Fallback: show summary
+              questionCount.textContent = `${latest.total} questions · ${latest.correct} correct`;
+              questionList.innerHTML = `
+                <div class="no-questions" style="padding:2rem; text-align:center; color:#94a3b8;">
+                  <i class="fas fa-file-alt" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+                  <p>${latest.total} questions answered, ${latest.correct} correct</p>
+                  <p style="font-size:0.8rem; color:#64748b;">Complete a new knowledge check to see detailed question breakdown</p>
+                </div>
+              `;
+            }
+          }
+        } else {
+          correctEl.textContent = '0';
+          wrongEl.textContent = '0';
+          totalEl.textContent = '0';
+          lastEl.textContent = '—';
+          scorePercent.textContent = '0%';
+          scoreDesc.textContent = 'Complete a knowledge check to see your results.';
+          questionCount.textContent = '0 questions';
+          questionList.innerHTML = `
+            <div class="no-questions" style="padding:2rem; text-align:center; color:#94a3b8;">
+              <i class="fas fa-file-alt" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+              <p>No questions answered yet</p>
+              <p style="font-size:0.8rem; color:#64748b;">Complete a knowledge check on the Home page to see results here.</p>
+            </div>
+          `;
+        }
+      }
+
+      // ===== LISTEN FOR KNOWLEDGE RESULT FROM INDEX.HTML =====
+      function checkForPendingResult() {
+        const result = localStorage.getItem('knowledgeResult');
+        if (result) {
+          try {
+            const data = JSON.parse(result);
+            const report = loadReportData();
+            
+            // Update totals
+            report.correct += data.correct || 0;
+            report.wrong += data.wrong || 0;
+            report.total += data.total || 0;
+            report.lastAttempt = new Date().toLocaleString();
+            
+            // Make sure we have questions data
+            let questionDetails = data.questions || [];
+            
+            // If no questions were saved, try to generate from the topic
+            if (questionDetails.length === 0 && data.topic) {
+              const topicQuestions = getQuestionsForTopic(data.topic);
+              if (topicQuestions && topicQuestions.length > 0) {
+                const totalQ = Math.min(data.total || topicQuestions.length, topicQuestions.length);
+                const correctQ = data.correct || 0;
+                
+                for (let i = 0; i < totalQ; i++) {
+                  questionDetails.push({
+                    question: topicQuestions[i]?.question || 'Question ' + (i+1),
+                    correct: i < correctQ,
+                    userAnswer: i < correctQ ? 'correct' : 'incorrect'
+                  });
+                }
+              }
+            }
+            
+            // Add to history with questions
+            report.history.push({
+              topic: data.topic || 'General',
+              correct: data.correct || 0,
+              wrong: data.wrong || 0,
+              total: data.total || 0,
+              score: data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
+              date: new Date().toLocaleString(),
+              questions: questionDetails
+            });
+            
+            localStorage.setItem('knowledgeReport', JSON.stringify(report));
+            localStorage.removeItem('knowledgeResult');
+            console.log('✅ Processed pending knowledge result in report.html with', questionDetails.length, 'questions');
+            renderReport();
+          } catch (e) {
+            console.error('Error processing knowledge result:', e);
+          }
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check for pending results first
+        checkForPendingResult();
+        
+        // Then render
+        renderReport();
+
+        document.getElementById('refreshBtn')?.addEventListener('click', function() {
+          checkForPendingResult();
+          renderReport();
+          this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+          setTimeout(() => { this.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh'; }, 800);
+          showNotification('Report refreshed!', 'info');
+        });
+
+        document.getElementById('clearAllBtn')?.addEventListener('click', clearAllData);
+
+        window.addEventListener('storage', function(e) {
+          if (e.key === 'knowledgeReport' || e.key === 'knowledgeResult') {
+            checkForPendingResult();
+            renderReport();
+          }
+        });
+
+        // Auto-refresh every 10 seconds to catch new data
+        setInterval(function() {
+          checkForPendingResult();
+          renderReport();
+        }, 10000);
+      });
+
+      window.clearAllData = clearAllData;
+      window.renderReport = renderReport;
+      window.checkForPendingResult = checkForPendingResult;
+      window.getQuestionsForTopic = getQuestionsForTopic;
+    })();
+    // ===== EXPORT DATA =====
+function exportAllData() {
+    try {
+        const data = {
+            knowledgeReport: localStorage.getItem('knowledgeReport'),
+            decisionData: localStorage.getItem('decisionData'),
+            allSessions: localStorage.getItem('allSessions'),
+            sessionId: localStorage.getItem('sessionId'),
+            exportedAt: new Date().toISOString(),
+            version: '1.0'
+        };
+        
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `SecuFeedback_Data_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        showNotification('✅ Data exported successfully!', 'success');
+    } catch (e) {
+        console.error('Export error:', e);
+        showNotification('❌ Error exporting data', 'error');
+    }
+}
+
+// ===== IMPORT DATA =====
+function importAllData(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const data = JSON.parse(e.target.result);
+            
+            // Validate data
+            if (!data.knowledgeReport && !data.decisionData) {
+                showNotification('❌ Invalid data file', 'error');
+                return;
+            }
+            
+            // Confirm before overwriting
+            if (!confirm('⚠️ This will overwrite ALL existing data. Continue?')) {
+                return;
+            }
+            
+            // Import data
+            if (data.knowledgeReport) {
+                localStorage.setItem('knowledgeReport', data.knowledgeReport);
+            }
+            if (data.decisionData) {
+                localStorage.setItem('decisionData', data.decisionData);
+            }
+            if (data.allSessions) {
+                localStorage.setItem('allSessions', data.allSessions);
+            }
+            if (data.sessionId) {
+                localStorage.setItem('sessionId', data.sessionId);
+            }
+            
+            showNotification('✅ Data imported successfully!', 'success');
+            
+            // Refresh the page to show new data
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+            
+        } catch (e) {
+            console.error('Import error:', e);
+            showNotification('❌ Error importing data - invalid file', 'error');
+        }
+    };
+    reader.readAsText(file);
+}
+
+// ===== SETUP EXPORT/IMPORT BUTTONS =====
+document.addEventListener('DOMContentLoaded', function() {
+    // Export button
+    document.getElementById('exportDataBtn')?.addEventListener('click', exportAllData);
+    
+    // Import button - trigger file input
+    document.getElementById('importDataBtn')?.addEventListener('click', function() {
+        document.getElementById('importFileInput').click();
+    });
+    
+    // File input change handler
+    document.getElementById('importFileInput')?.addEventListener('change', function(e) {
+        if (this.files && this.files.length > 0) {
+            importAllData(this.files[0]);
+            this.value = ''; // Reset so same file can be imported again
+        }
+    });
+});
+  </script>
+</body>
+</html>

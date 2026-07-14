@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence‑Based Feedback · Security Warnings</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====== NAVIGATION WITH HAMBURGER MENU ====== -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-alt"></i><span>SecuFeedback</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+      <a href="analysis.html"><i class="fas fa-chart-pie"></i> Analysis</a>
+      <a href="dashboard.html"><i class="fas fa-dashboard"></i> Dashboard</a>
+      <a href="report.html"><i class="fas fa-file-alt"></i> Report</a>
+      <a href="learning.html"><i class="fas fa-graduation-cap"></i> Learning</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1>Security Warnings</h1>
+        <p>Review browser security warnings, share your opinion &amp; test your knowledge</p>
+      </div>
+    </div>
+
+<div class="warnings-grid">
+  <!-- ===== WARNING 1: Certificate Invalid ===== -->
+  <div class="warning-card" data-warning="cert-invalid">
+    <div class="warning-card-header">
+      <div class="warning-card-icon"><i class="fas fa-triangle-exclamation"></i></div>
+      <div class="warning-card-title">Your connection is not private</div>
+    </div>
+    <div class="warning-card-body">
+      <p class="warning-card-desc">
+        Attackers might be trying to steal your information from <strong>example.com</strong> (for example, passwords, messages, or credit cards).
+        <a href="#" class="learn-more-link" data-warning="cert-invalid">Learn more</a>
+      </p>
+      <div class="warning-card-code">NET::ERR_CRYPTO_AUTHENT_INVALID</div>
+      <div class="warning-card-checkbox">
+        <label><input type="checkbox" checked /> Automatically send some system information and page content to Google to help detect dangerous apps and sites. <a href="#" class="privacy-link">Privacy Policy.</a></label>
+      </div>
+      
+      <div class="warning-card-actions-wrapper">
+        <div class="warning-card-advanced">
+          <a href="#" class="advanced-link" data-warning="cert-invalid">
+            <span class="advanced-text">
+              <span class="icon-wrapper"><i class="fas fa-sliders-h"></i></span>
+              Advanced
+            </span>
+            <i class="fas fa-chevron-down"></i>
+            <span class="advanced-badge">Details</span>
+          </a>
+          <div class="advanced-panel" id="advancedPanel-cert-invalid">
+            <div class="advanced-content">
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-certificate"></i> Certificate Information</h4>
+                    <div class="advanced-grid">
+                      <div><span>Issuer:</span> Let's Encrypt Authority X3</div>
+                      <div><span>Subject:</span> *.example.com</div>
+                      <div><span>Valid From:</span> 2025-07-01</div>
+                      <div><span>Valid Until:</span> 2026-07-01</div>
+                      <div><span>Serial Number:</span> 04:3A:7F:1C:9D:2E</div>
+                      <div><span>Signature Algorithm:</span> SHA-256 with RSA</div>
+                    </div>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-shield-alt"></i> Security Details</h4>
+                    <div class="advanced-grid">
+                      <div><span>Certificate Chain:</span> <span class="status-bad">Incomplete</span></div>
+                      <div><span>OCSP Status:</span> <span class="status-bad">Unknown</span></div>
+                      <div><span>CRL Status:</span> <span class="status-good">Valid</span></div>
+                      <div><span>HSTS:</span> <span class="status-bad">Not Enforced</span></div>
+                      <div><span>Public Key:</span> RSA 2048 bits</div>
+                    </div>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-microscope"></i> Evidence Signals</h4>
+                    <ul>
+                      <li><span class="dot dot-red"></span> Certificate authority not trusted by browser</li>
+                      <li><span class="dot dot-red"></span> Certificate expired 2 days ago</li>
+                      <li><span class="dot dot-yellow"></span> 12 error events in 6 hours</li>
+                      <li><span class="dot dot-blue"></span> Users from 3 different browsers affected</li>
+                    </ul>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-code"></i> Technical Details</h4>
+                    <div class="tech-details">
+                      <code>Error Code: NET::ERR_CERT_AUTHORITY_INVALID</code>
+                      <code>TLS Version: 1.2</code>
+                      <code>Cipher Suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</code>
+                      <code>Browser: Chromium 120.0.6099.234</code>
+                    </div>
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="warning-card-actions">
+          <button class="btn-back-safety" data-warning="cert-invalid">
+            <span class="btn-glow-pulse"></span>
+            <span class="btn-content">
+              <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-text">
+                <span class="btn-shield"><i class="fas fa-shield-alt"></i></span>
+                Back to safety
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WARNING 2: Mixed Content ===== -->
+  <div class="warning-card warning-card-medium" data-warning="mixed-content">
+    <div class="warning-card-header">
+      <div class="warning-card-icon"><i class="fas fa-code"></i></div>
+      <div class="warning-card-title">Mixed content detected</div>
+    </div>
+    <div class="warning-card-body">
+      <p class="warning-card-desc">
+        The page at <strong>example.com</strong> is loading insecure resources (HTTP) while the main page is secure (HTTPS). This can allow attackers to modify the page content.
+        <a href="#" class="learn-more-link" data-warning="mixed-content">Learn more</a>
+      </p>
+      <div class="warning-card-code">Mixed Active Content · Blocked 3 resources</div>
+      <div class="warning-card-checkbox">
+        <label><input type="checkbox" /> Allow insecure content from this page (not recommended).</label>
+      </div>
+      
+      <div class="warning-card-actions-wrapper">
+        <div class="warning-card-advanced">
+          <a href="#" class="advanced-link" data-warning="mixed-content">
+            <span class="advanced-text">
+              <span class="icon-wrapper"><i class="fas fa-sliders-h"></i></span>
+              Advanced
+            </span>
+            <i class="fas fa-chevron-down"></i>
+            <span class="advanced-badge">Details</span>
+          </a>
+          <div class="advanced-panel" id="advancedPanel-mixed-content">
+            <div class="advanced-content">
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-code"></i> Mixed Content Details</h4>
+                    <div class="advanced-grid">
+                      <div><span>Blocked Resources:</span> 3</div>
+                      <div><span>HTTP Resources:</span> 2</div>
+                      <div><span>HTTPS Resources:</span> 12</div>
+                      <div><span>Mixed Display Content:</span> <span class="status-bad">Detected</span></div>
+                      <div><span>Mixed Active Content:</span> <span class="status-bad">Detected</span></div>
+                    </div>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-list"></i> Blocked Resources</h4>
+                    <ul>
+                      <li>🔴 http://example.com/scripts/jquery.js</li>
+                      <li>🔴 http://example.com/css/style.css</li>
+                      <li>🔴 http://example.com/images/logo.png</li>
+                    </ul>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-shield-alt"></i> Security Impact</h4>
+                    <p style="color:#94a3b8; font-size:0.7rem; line-height:1.6;">
+                     <li>Mixed content allows attackers to intercept and modify HTTP resources.</li>  
+                    <li>This can lead to script injection, data theft, and session hijacking.</li> 
+                     <li> All resources should be loaded over HTTPS to maintain security.</li>
+                    </p>
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="warning-card-actions">
+          <button class="btn-back-safety" data-warning="mixed-content">
+            <span class="btn-glow-pulse"></span>
+            <span class="btn-content">
+              <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-text">
+                <span class="btn-shield"><i class="fas fa-shield-alt"></i></span>
+                Back to safety
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WARNING 3: Phishing ===== -->
+  <div class="warning-card warning-card-high" data-warning="phishing">
+    <div class="warning-card-header">
+      <div class="warning-card-icon"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="warning-card-title">Deceptive site ahead</div>
+    </div>
+    <div class="warning-card-body">
+      <p class="warning-card-desc">
+        <strong>paypal-secure.com</strong> has been reported as a deceptive site. Attackers may try to steal your personal information.
+        <a href="#" class="learn-more-link" data-warning="phishing">Learn more</a>
+      </p>
+      <div class="warning-card-code">Phishing · Google Safe Browsing flagged</div>
+      <div class="warning-card-checkbox">
+        <label><input type="checkbox" /> Send report to help protect other users from this site.</label>
+      </div>
+      
+      <div class="warning-card-actions-wrapper">
+        <div class="warning-card-advanced">
+          <a href="#" class="advanced-link" data-warning="phishing">
+            <span class="advanced-text">
+              <span class="icon-wrapper"><i class="fas fa-sliders-h"></i></span>
+              Advanced
+            </span>
+            <i class="fas fa-chevron-down"></i>
+            <span class="advanced-badge">Details</span>
+          </a>
+          <div class="advanced-panel" id="advancedPanel-phishing">
+            <div class="advanced-content">
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-flag"></i> Phishing Report Details</h4>
+                    <div class="advanced-grid">
+                      <div><span>Reported By:</span> Google Safe Browsing</div>
+                      <div><span>Threat Type:</span> <span class="status-bad">Phishing</span></div>
+                      <div><span>First Reported:</span> 2026-07-01</div>
+                      <div><span>User Reports:</span> 23</div>
+                      <div><span>Confidence Level:</span> <span class="status-bad">High</span></div>
+                    </div>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-database"></i> Threat Indicators</h4>
+                    <ul>
+                      <li><span class="dot dot-red"></span> Domain registered 3 days ago</li>
+                      <li><span class="dot dot-red"></span> SSL Certificate issued to different domain</li>
+                      <li><span class="dot dot-yellow"></span> 23 user reports of phishing</li>
+                      <li><span class="dot dot-yellow"></span> Similar to known phishing patterns</li>
+                    </ul>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Recommended Actions</h4>
+                    <ul>
+                      <li>✅ Do not enter any personal information</li>
+                      <li>✅ Report this site to Google Safe Browsing</li>
+                      <li>✅ Check the domain name carefully</li>
+                      <li>✅ Verify the site's legitimacy through official channels</li>
+                    </ul>
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="warning-card-actions">
+          <button class="btn-back-safety" data-warning="phishing">
+            <span class="btn-glow-pulse"></span>
+            <span class="btn-content">
+              <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-text">
+                <span class="btn-shield"><i class="fas fa-shield-alt"></i></span>
+                Back to safety
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WARNING 4: Password Breach ===== -->
+  <div class="warning-card" data-warning="password-breach">
+    <div class="warning-card-header">
+      <div class="warning-card-icon" style="background:rgba(239,68,68,0.12); color:#ef4444;"><i class="fas fa-key"></i></div>
+      <div class="warning-card-title">Password exposed in data breach</div>
+    </div>
+    <div class="warning-card-body">
+      <p class="warning-card-desc">
+        The password you're using for <strong>example.com</strong> has been exposed in a data breach.
+        <a href="#" class="learn-more-link" data-warning="password-breach">Learn more</a>
+      </p>
+      <div class="warning-card-code">Breach found · 3,456,789 accounts affected</div>
+      <div class="warning-card-checkbox">
+        <label><input type="checkbox" checked /> Automatically check for more exposed passwords and send a report to Google.</label>
+      </div>
+      
+      <div class="warning-card-actions-wrapper">
+        <div class="warning-card-advanced">
+          <a href="#" class="advanced-link" data-warning="password-breach">
+            <span class="advanced-text">
+              <span class="icon-wrapper"><i class="fas fa-sliders-h"></i></span>
+              Advanced
+            </span>
+            <i class="fas fa-chevron-down"></i>
+            <span class="advanced-badge">Details</span>
+          </a>
+          <div class="advanced-panel" id="advancedPanel-password-breach">
+            <div class="advanced-content">
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-database"></i> Breach Details</h4>
+                    <div class="advanced-grid">
+                      <div><span>Breach Name:</span> MegaCorp Data Leak</div>
+                      <div><span>Date:</span> 2025-03-15</div>
+                      <div><span>Accounts Affected:</span> 3,456,789</div>
+                      <div><span>Data Exposed:</span> Emails, Passwords (hashed)</div>
+                      <div><span>Severity:</span> <span class="status-bad">High</span></div>
+                    </div>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-shield-alt"></i> Recommended Actions</h4>
+                    <ul>
+                      <li>✅ Change your password immediately</li>
+                      <li>✅ Enable two-factor authentication (2FA)</li>
+                      <li>✅ Check for unauthorized activity on your account</li>
+                      <li>✅ Use a password manager to generate strong passwords</li>
+                    </ul>
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="warning-card-actions">
+          <button class="btn-back-safety" data-warning="password-breach">
+            <span class="btn-glow-pulse"></span>
+            <span class="btn-content">
+              <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-text">
+                <span class="btn-shield"><i class="fas fa-shield-alt"></i></span>
+                Update now
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WARNING 5: Outdated Browser ===== -->
+  <div class="warning-card warning-card-medium" data-warning="outdated-browser">
+    <div class="warning-card-header">
+      <div class="warning-card-icon" style="background:rgba(245,158,11,0.12); color:#f59e0b;"><i class="fas fa-chrome"></i></div>
+      <div class="warning-card-title">Your browser is outdated</div>
+    </div>
+    <div class="warning-card-body">
+      <p class="warning-card-desc">
+        You're using an older version of <strong>Chrome</strong> which may have security vulnerabilities.
+        <a href="#" class="learn-more-link" data-warning="outdated-browser">Learn more</a>
+      </p>
+      <div class="warning-card-code">Version 94.0.4606.81 · 12 security patches missing</div>
+      <div class="warning-card-checkbox">
+        <label><input type="checkbox" /> Automatically download and install updates when available.</label>
+      </div>
+      
+      <div class="warning-card-actions-wrapper">
+        <div class="warning-card-advanced">
+          <a href="#" class="advanced-link" data-warning="outdated-browser">
+            <span class="advanced-text">
+              <span class="icon-wrapper"><i class="fas fa-sliders-h"></i></span>
+              Advanced
+            </span>
+            <i class="fas fa-chevron-down"></i>
+            <span class="advanced-badge">Details</span>
+          </a>
+          <div class="advanced-panel" id="advancedPanel-outdated-browser">
+            <div class="advanced-content">
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-shield-alt"></i> Security Risks</h4>
+                    <ul>
+                      <li>🔴 12 known security vulnerabilities</li>
+                      <li>🔴 CVE-2024-1234: Remote code execution</li>
+                      <li>🔴 CVE-2024-5678: Data leak through WebRTC</li>
+                      <li>🔴 CVE-2024-9012: Cross-site scripting (XSS)</li>
+                    </ul>
+                  </div>
+                  <div class="advanced-section">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Recommended Actions</h4>
+                    <ul>
+                      <li>✅ Update to the latest version of Chrome</li>
+                      <li>✅ Enable automatic updates</li>
+                      <li>✅ Check other browsers for updates</li>
+                    </ul>
+                  </div>
+                </div>
+          </div>
+        </div>
+        <div class="warning-card-actions">
+          <button class="btn-back-safety" data-warning="outdated-browser">
+            <span class="btn-glow-pulse"></span>
+            <span class="btn-content">
+              <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-text">
+                <span class="btn-shield"><i class="fas fa-shield-alt"></i></span>
+                Update now
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <p style="margin-top: 1.5rem; font-size:0.9rem; color:#64748b; text-align:center;">
+      <i class="fas fa-info-circle"></i> Click <strong>"Learn more"</strong> on any warning to see the security alert dialog
+    </p>
+  </div>
+
+  <!-- ====== MAIN DIALOG ====== -->
+  <div class="dialog-overlay" id="dialogOverlay">
+    <div class="dialog-box">
+      <div class="dialog-accent-bar"></div>
+      
+      <div class="dialog-header">
+        <div class="dialog-header-left">
+          <div class="dialog-shield-icon"><i class="fas fa-shield-halved"></i></div>
+          <h2>SECURITY ALERT</h2>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="dialog-warning-icon">
+          <div class="pulse-ring"></div>
+          <i class="fas fa-triangle-exclamation"></i>
+        </div>
+
+        <div class="dialog-warning-title">Warning</div>
+        <p class="dialog-subtitle">The identity of this web site cannot be verified.</p>
+
+        <div class="dialog-description-box">
+          <p class="dialog-description">
+            <i class="fas fa-link" style="color:#60a5fa; margin-right:6px;"></i>
+            Your connection is not private. Attackers might be trying to steal your information from 
+            <a href="#" class="dialog-domain">example.com</a> (for example, passwords, messages, or credit cards).
+          </p>
+        </div>
+
+        <div class="validation-list">
+          <div class="validation-item">
+            <span class="validation-check unchecked">☐</span>
+            <span class="validation-text validation-error">The security certificate is from a trusted certifying authority.</span>
+          </div>
+          <div class="validation-item">
+            <span class="validation-check unchecked">☐</span>
+            <span class="validation-text validation-error">The security certificate date is valid.</span>
+          </div>
+          <div class="validation-item">
+            <span class="validation-check checked">☑</span>
+            <span class="validation-text">The name on the security certificate is invalid or does not match the name of the site.</span>
+          </div>
+          <div class="validation-item">
+            <span class="validation-check unchecked">☐</span>
+            <span class="validation-text validation-error">The security certificate uses a strong signature.</span>
+          </div>
+        </div>
+
+        <div class="dialog-divider"><span class="divider-dot"></span></div>
+
+        <p class="dialog-question">
+          <i class="fas fa-question-circle" style="color:#fbbf24; margin-right:8px;"></i>
+          Do you want to proceed?
+        </p>
+
+        <div class="dialog-actions" id="mainActions">
+          <button class="dialog-btn dialog-btn-yes" data-opinion="yes">
+            <span class="dialog-btn-check">☐</span> Yes
+            <span class="btn-glow"></span>
+          </button>
+          <button class="dialog-btn dialog-btn-no" data-opinion="no">
+            <span class="dialog-btn-check">☐</span> No
+          </button>
+          <button class="dialog-btn dialog-btn-view" data-opinion="view">
+            <span class="dialog-btn-check">☐</span> View Certificate
+            <i class="fas fa-chevron-right" style="font-size:0.7rem; margin-left:4px;"></i>
+          </button>
+        </div>
+
+        <div class="followup-area" id="followupArea">
+          <div class="followup-header">
+            <div class="followup-icon" id="followupIcon"><i class="fas fa-clipboard-check"></i></div>
+            <div class="followup-title" id="followupTitle">Objective Reason</div>
+          </div>
+          
+          <div class="followup-body">
+            <div class="objective-section">
+              <label class="objective-label" id="reasonLabel">Select the objective reason(s) for your decision:</label>
+              <div class="reason-checkboxes" id="reasonCheckboxes"></div>
+            </div>
+
+            <div class="objective-section">
+              <label class="objective-label">Confidence in your decision:</label>
+              <div class="confidence-scale" id="confidenceScale">
+                <button class="scale-btn" data-value="1">1</button>
+                <button class="scale-btn" data-value="2">2</button>
+                <button class="scale-btn active-scale" data-value="3">3</button>
+                <button class="scale-btn" data-value="4">4</button>
+                <button class="scale-btn" data-value="5">5</button>
+                <span class="scale-label">(1 = Very uncertain, 5 = Very certain)</span>
+              </div>
+            </div>
+
+            <div class="followup-actions">
+              <button class="followup-submit" id="followupSubmit">
+                <i class="fas fa-paper-plane"></i> Submit Feedback
+              </button>
+            </div>
+
+            <div class="followup-result" id="followupResult"></div>
+          </div>
+        </div>
+
+        <div class="dialog-opinion-result" id="opinionResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== KNOWLEDGE DIALOG ====== -->
+  <div class="knowledge-overlay" id="knowledgeOverlay">
+    <div class="knowledge-dialog">
+      <div class="knowledge-accent-bar"></div>
+      
+      <div class="knowledge-header">
+        <div class="knowledge-header-left">
+          <div class="knowledge-icon"><i class="fas fa-brain"></i></div>
+          <h2>KNOWLEDGE CHECK</h2>
+        </div>
+      </div>
+
+      <div class="knowledge-body">
+        <div class="knowledge-warning-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <h3 class="knowledge-title" id="knowledgeTitle">Test Your Understanding</h3>
+        <p class="knowledge-subtitle" id="knowledgeSubtitle">Answer questions to test your knowledge about this warning.</p>
+
+        <div class="knowledge-progress" id="knowledgeProgress">
+          <span class="progress-text" id="progressText">Question 1 of 10</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div class="knowledge-question-box" id="questionContainer">
+          <p class="knowledge-question" id="knowledgeQuestion">What best describes this warning?</p>
+          
+          <div class="knowledge-options" id="knowledgeOptions">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="knowledge-feedback" id="knowledgeFeedback"></div>
+
+        <div class="knowledge-actions">
+          <button class="knowledge-submit" id="knowledgeSubmit">
+            <i class="fas fa-check-circle"></i> Submit Answer
+          </button>
+        </div>
+
+        <div class="knowledge-result" id="knowledgeResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCORE RESULT DIALOG ====== -->
+  <div class="score-result-overlay" id="scoreResultOverlay">
+    <div class="score-result-dialog">
+      <div class="score-result-accent"></div>
+      
+      <div class="score-result-header">
+        <div class="score-result-icon" id="resultIcon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 id="resultTitle">Knowledge Check Complete!</h2>
+      </div>
+
+      <div class="score-result-body">
+        <div class="score-result-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="10"/>
+            <circle class="result-ring" cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="10" 
+              stroke-dasharray="314.16" stroke-dashoffset="188.5" 
+              transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="score-result-center">
+            <span class="score-result-value" id="resultScore">0%</span>
+            <span class="score-result-label">Score</span>
+          </div>
+        </div>
+
+        <div class="score-result-stats">
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultCorrect">0</span>
+            <span class="result-stat-label">Correct</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultWrong">0</span>
+            <span class="result-stat-label">Wrong</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-stat-value" id="resultTotal">0</span>
+            <span class="result-stat-label">Total</span>
+          </div>
+        </div>
+
+        <div class="score-result-message" id="resultMessage">
+          You got 0 out of 0 questions correct.
+        </div>
+
+        <div class="score-result-actions" id="resultActions">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><i class="fas fa-shield-halved"></i> Evidence‑based feedback · Home page (index.html)</footer>
+
+  <script>
+    // ===== HAMBURGER MENU TOGGLE =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+    });
+
+    // ===== ADVANCED PANEL TOGGLE =====
+    document.querySelectorAll('.advanced-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const warningId = this.dataset.warning;
+        const panel = document.getElementById('advancedPanel-' + warningId);
+        const chevron = this.querySelector('i.fa-chevron-down');
+        
+        if (panel) {
+          const isVisible = panel.style.display === 'block';
+          panel.style.display = isVisible ? 'none' : 'block';
+          if (chevron) {
+            chevron.style.transform = isVisible ? 'rotate(0deg)' : 'rotate(180deg)';
+            chevron.style.transition = 'transform 0.3s ease';
+          }
+          this.classList.toggle('active');
+        }
+      });
+    });
+
+    // ===== DIALOG CONTROLS =====
+    const overlay = document.getElementById('dialogOverlay');
+    const learnMoreLinks = document.querySelectorAll('.learn-more-link');
+    const opinionBtns = document.querySelectorAll('.dialog-btn');
+    const followupSubmit = document.getElementById('followupSubmit');
+    const followupResult = document.getElementById('followupResult');
+    const reasonCheckboxes = document.getElementById('reasonCheckboxes');
+    const followupArea = document.getElementById('followupArea');
+    const mainActions = document.getElementById('mainActions');
+    const opinionResult = document.getElementById('opinionResult');
+    const knowledgeOverlay = document.getElementById('knowledgeOverlay');
+    const scoreResultOverlay = document.getElementById('scoreResultOverlay');
+
+    let selectedOpinion = null;
+    let currentWarningId = null;
+    let selectedConfidence = 3;
+    let currentQuestionIndex = 0;
+    let knowledgeAnswers = [];
+
+    // Objective reasons
+    const yesReasons = [
+      { id: 'understand-risk', label: 'I understand the risk and accept it' },
+      { id: 'trust-domain', label: 'I trust this domain despite the warning' },
+      { id: 'internal-site', label: 'This is an internal/known site' },
+      { id: 'cert-known-issue', label: 'Certificate issue is a known false positive' },
+      { id: 'urgent-access', label: 'Urgent access required, risk is acceptable' },
+      { id: 'site-owner', label: 'I am the site owner/administrator' }
+    ];
+
+    const noReasons = [
+      { id: 'no-trust', label: 'I do not trust this website' },
+      { id: 'phishing-suspicion', label: 'I suspect this is a phishing attempt' },
+      { id: 'cert-invalid', label: 'Certificate appears invalid or untrusted' },
+      { id: 'domain-mismatch', label: 'Domain name does not match the certificate' },
+      { id: 'mixed-content-risk', label: 'Mixed content poses a security risk' },
+      { id: 'hsts-violation', label: 'HSTS policy violation detected' }
+    ];
+
+    // ===== RECORD DECISION TO ANALYSIS =====
+    function recordDecisionToAnalysis(decision, reason, confidence, warningType) {
+        try {
+            let decisionData = JSON.parse(localStorage.getItem('decisionData') || '{"decisions":[],"proceed":0,"notProceed":0,"view":0}');
+            
+            decisionData.decisions.push({
+                decision: decision,
+                reason: reason || 'No reason provided',
+                confidence: confidence || 3,
+                warningType: warningType || 'General',
+                timestamp: new Date().toLocaleString()
+            });
+            
+            if (decision === 'proceed') decisionData.proceed++;
+            else if (decision === 'not-proceed') decisionData.notProceed++;
+            else if (decision === 'view') decisionData.view++;
+            
+            localStorage.setItem('decisionData', JSON.stringify(decisionData));
+            updateSessionActivity();
+            
+            console.log('✅ Decision recorded:', decision, reason, confidence);
+        } catch (e) {
+            console.error('Error recording decision:', e);
+        }
+    }
+
+    function updateSessionActivity() {
+        try {
+            const sessionId = localStorage.getItem('sessionId') || 'session-' + Date.now();
+            const sessions = JSON.parse(localStorage.getItem('allSessions') || '[]');
+            let session = sessions.find(s => s.sessionId === sessionId);
+            if (session) {
+                session.actions = (session.actions || 0) + 1;
+                session.lastActivity = new Date().toISOString();
+                localStorage.setItem('allSessions', JSON.stringify(sessions));
+            }
+        } catch (e) {}
+    }
+
+    function renderReasons(opinion) {
+      const reasons = opinion === 'yes' ? yesReasons : noReasons;
+      reasonCheckboxes.innerHTML = '';
+      reasons.forEach(reason => {
+        const label = document.createElement('label');
+        label.className = 'reason-option';
+        label.innerHTML = `
+          <input type="checkbox" value="${reason.id}" />
+          ${reason.label}
+        `;
+        reasonCheckboxes.appendChild(label);
+      });
+
+      document.getElementById('reasonLabel').textContent = opinion === 'yes' 
+        ? 'Select the objective reason(s) for proceeding:'
+        : 'Select the objective reason(s) for not proceeding:';
+      
+      document.getElementById('followupTitle').textContent = opinion === 'yes' 
+        ? 'Objective Reason: Proceed' 
+        : 'Objective Reason: Not Proceed';
+      
+      document.getElementById('followupIcon').innerHTML = opinion === 'yes'
+        ? '<i class="fas fa-check-circle" style="color:#4ade80;"></i>'
+        : '<i class="fas fa-times-circle" style="color:#f87171;"></i>';
+    }
+
+    function getSelectedReasons() {
+      const checkboxes = document.querySelectorAll('.reason-option input:checked');
+      const labels = [];
+      checkboxes.forEach(cb => {
+        const label = cb.closest('label').textContent.trim();
+        labels.push(label);
+      });
+      return labels;
+    }
+
+    // Confidence scale
+    document.querySelectorAll('.scale-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active-scale'));
+        this.classList.add('active-scale');
+        selectedConfidence = parseInt(this.dataset.value);
+      });
+    });
+
+    // Open dialog
+    function openDialog(warningId) {
+      currentWarningId = warningId;
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close dialog
+    function closeDialog() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+      resetDialog();
+    }
+
+    function resetDialog() {
+      selectedOpinion = null;
+      opinionResult.style.display = 'none';
+      followupArea.style.display = 'none';
+      followupArea.classList.remove('active');
+      followupResult.textContent = '';
+      followupResult.className = 'followup-result';
+      mainActions.style.display = 'flex';
+      document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active-scale'));
+      document.querySelector('.scale-btn[data-value="3"]')?.classList.add('active-scale');
+      selectedConfidence = 3;
+      opinionBtns.forEach(btn => {
+        btn.classList.remove('active-opinion');
+        const check = btn.querySelector('.dialog-btn-check');
+        if (check) check.textContent = '☐';
+      });
+    }
+
+    function showFollowup(opinion) {
+      selectedOpinion = opinion;
+      mainActions.style.display = 'none';
+      followupArea.style.display = 'block';
+      renderReasons(opinion);
+      setTimeout(() => { followupArea.classList.add('active'); }, 10);
+    }
+
+    function showOpinionResult(opinion, reasons) {
+      mainActions.style.display = 'flex';
+      followupArea.style.display = 'none';
+      followupArea.classList.remove('active');
+      
+      opinionResult.style.display = 'block';
+      opinionResult.style.opacity = '0';
+      
+      setTimeout(() => {
+        let reasonText = reasons && reasons.length > 0 ? reasons.join(', ') : 'No reason selected';
+        
+        if (opinion === 'yes') {
+          opinionResult.innerHTML = `
+            <div class="result-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="result-text">
+              <strong>Proceed</strong><br>
+              <span style="font-size:0.8rem; color:#94a3b8;">Reasons: ${reasonText} · Confidence: ${selectedConfidence}/5</span>
+            </div>
+          `;
+          opinionResult.className = 'dialog-opinion-result opinion-success';
+        } else if (opinion === 'no') {
+          opinionResult.innerHTML = `
+            <div class="result-icon"><i class="fas fa-times-circle"></i></div>
+            <div class="result-text">
+              <strong>Not Proceed</strong><br>
+              <span style="font-size:0.8rem; color:#94a3b8;">Reasons: ${reasonText} · Confidence: ${selectedConfidence}/5</span>
+            </div>
+          `;
+          opinionResult.className = 'dialog-opinion-result opinion-failure';
+        } else {
+          opinionResult.innerHTML = `
+            <div class="result-icon"><i class="fas fa-certificate"></i></div>
+            <div class="result-text"><strong>Viewing certificate details...</strong></div>
+          `;
+          opinionResult.className = 'dialog-opinion-result opinion-view';
+        }
+        opinionResult.style.opacity = '1';
+      }, 150);
+    }
+
+    // Learn more links - open dialog
+    learnMoreLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const warningId = this.dataset.warning;
+        if (warningId) openDialog(warningId);
+      });
+    });
+
+    // Opinion buttons
+    opinionBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const opinion = this.dataset.opinion;
+        
+        opinionBtns.forEach(b => {
+          b.classList.remove('active-opinion');
+          const check = b.querySelector('.dialog-btn-check');
+          if (check) check.textContent = '☐';
+        });
+        this.classList.add('active-opinion');
+        const thisCheck = this.querySelector('.dialog-btn-check');
+        if (thisCheck) thisCheck.textContent = '☑';
+
+        if (opinion === 'yes' || opinion === 'no') {
+          showFollowup(opinion);
+        } else {
+          // Record view decision
+          recordDecisionToAnalysis('view', 'Viewing certificate', 3, currentWarningId);
+          showOpinionResult('view', []);
+          setTimeout(() => { closeDialog(); }, 1500);
+        }
+      });
+    });
+
+    // Back to safety buttons
+    document.querySelectorAll('.btn-back-safety').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const warningId = this.dataset.warning;
+        if (warningId) {
+          openDialog(warningId);
+          setTimeout(() => {
+            const noBtn = document.querySelector('.dialog-btn-no');
+            if (noBtn) noBtn.click();
+          }, 300);
+        }
+      });
+    });
+
+    // Followup submit - UPDATED to record decision
+    followupSubmit.addEventListener('click', function() {
+        const reasons = getSelectedReasons();
+        const confidence = selectedConfidence;
+
+        if (reasons.length === 0) {
+            followupResult.innerHTML = `
+                <i class="fas fa-exclamation-circle" style="color:#fbbf24;"></i>
+                Please select at least one objective reason.
+            `;
+            followupResult.className = 'followup-result followup-error';
+            return;
+        }
+
+        // ===== RECORD DECISION =====
+        const decision = selectedOpinion === 'yes' ? 'proceed' : 'not-proceed';
+        recordDecisionToAnalysis(decision, reasons.join(', '), confidence, currentWarningId);
+
+        let summary = `
+            <i class="fas fa-check-circle" style="color:#4ade80;"></i>
+            <strong>Feedback submitted!</strong><br>
+            • Reasons: ${reasons.join(', ')}<br>
+            • Confidence: ${confidence}/5
+        `;
+
+        followupResult.innerHTML = summary;
+        followupResult.className = 'followup-result followup-success';
+        this.disabled = true;
+
+        showOpinionResult(selectedOpinion, reasons);
+        
+        setTimeout(() => {
+            closeDialog();
+            this.disabled = false;
+            if (currentWarningId) {
+                openKnowledgeDialog(currentWarningId);
+            }
+        }, 1500);
+    });
+
+    // ===== KNOWLEDGE CHECK =====
+    const knowledgeQuestions = {
+      'cert-invalid': [
+        {
+          question: 'What does the "Your connection is not private" warning indicate?',
+          options: [
+            { value: 'correct', label: 'The SSL certificate cannot be verified, meaning the site\'s identity is uncertain' },
+            { value: 'incorrect1', label: 'Your antivirus software has detected malware on the site' },
+            { value: 'incorrect2', label: 'The website is definitely safe and you should ignore the warning' },
+            { value: 'incorrect3', label: 'Your internet connection is temporarily unstable' }
+          ],
+          correctFeedback: '✅ Correct! This warning indicates the SSL certificate cannot be verified.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not quite. This is not a malware warning.',
+            'incorrect2': '❌ Actually no. This does NOT mean the website is safe.',
+            'incorrect3': '❌ Close but no. This relates to SSL/TLS certificate validation.'
+          }
+        },
+        {
+          question: 'What is the recommended action when you see a certificate warning?',
+          options: [
+            { value: 'correct', label: 'Do not proceed unless you are certain the site is legitimate' },
+            { value: 'incorrect1', label: 'Always proceed anyway to access the content' },
+            { value: 'incorrect2', label: 'Immediately enter your personal information' },
+            { value: 'incorrect3', label: 'Ignore the warning and continue browsing' }
+          ],
+          correctFeedback: '✅ Correct! You should only proceed if you are certain the site is legitimate.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Proceeding without verification can put your data at risk.',
+            'incorrect2': '❌ Never enter personal information on a site with an invalid certificate.',
+            'incorrect3': '❌ Ignoring security warnings is dangerous.'
+          }
+        },
+        {
+          question: 'What does SSL/TLS certificate validation ensure?',
+          options: [
+            { value: 'correct', label: 'The website\'s identity and encrypted connection' },
+            { value: 'incorrect1', label: 'The website loads quickly' },
+            { value: 'incorrect2', label: 'The website has a good design' },
+            { value: 'incorrect3', label: 'The website is popular' }
+          ],
+          correctFeedback: '✅ Correct! SSL/TLS validates identity and enables encryption.',
+          incorrectFeedback: {
+            'incorrect1': '❌ SSL/TLS is about security, not performance.',
+            'incorrect2': '❌ Security certificates are about trust and encryption.',
+            'incorrect3': '❌ Popularity is not related to SSL/TLS validation.'
+          }
+        },
+        {
+          question: 'What is a Certificate Authority (CA)?',
+          options: [
+            { value: 'correct', label: 'A trusted entity that issues digital certificates' },
+            { value: 'incorrect1', label: 'A government agency that regulates websites' },
+            { value: 'incorrect2', label: 'A type of antivirus software' },
+            { value: 'incorrect3', label: 'A web hosting company' }
+          ],
+          correctFeedback: '✅ Correct! CAs are trusted entities that issue and sign certificates.',
+          incorrectFeedback: {
+            'incorrect1': '❌ CAs are private companies, not government agencies.',
+            'incorrect2': '❌ CAs are not antivirus software.',
+            'incorrect3': '❌ CAs are not web hosting companies.'
+          }
+        },
+        {
+          question: 'What is a self-signed certificate?',
+          options: [
+            { value: 'correct', label: 'A certificate signed by the website itself, not a trusted CA' },
+            { value: 'incorrect1', label: 'A certificate that is automatically renewed' },
+            { value: 'incorrect2', label: 'A certificate that never expires' },
+            { value: 'incorrect3', label: 'A certificate that is always trusted by browsers' }
+          ],
+          correctFeedback: '✅ Correct! Self-signed certificates are not trusted by default.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Self-signed refers to who signed it, not renewal.',
+            'incorrect2': '❌ All certificates have an expiration date.',
+            'incorrect3': '❌ Browsers do not trust self-signed certificates by default.'
+          }
+        },
+        {
+          question: 'What is certificate revocation?',
+          options: [
+            { value: 'correct', label: 'The process of invalidating a certificate before it expires' },
+            { value: 'incorrect1', label: 'The process of renewing a certificate' },
+            { value: 'incorrect2', label: 'The process of encrypting data with a certificate' },
+            { value: 'incorrect3', label: 'The process of installing a certificate' }
+          ],
+          correctFeedback: '✅ Correct! Revocation invalidates a certificate before expiration.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Revocation is different from renewal.',
+            'incorrect2': '❌ This is about encryption, not revocation.',
+            'incorrect3': '❌ Installation is different from revocation.'
+          }
+        },
+        {
+          question: 'What is OCSP (Online Certificate Status Protocol)?',
+          options: [
+            { value: 'correct', label: 'A protocol for checking certificate revocation status in real-time' },
+            { value: 'incorrect1', label: 'A protocol for encrypting emails' },
+            { value: 'incorrect2', label: 'A protocol for transferring files' },
+            { value: 'incorrect3', label: 'A protocol for internet routing' }
+          ],
+          correctFeedback: '✅ Correct! OCSP checks certificate status in real-time.',
+          incorrectFeedback: {
+            'incorrect1': '❌ OCSP is about certificate status, not email.',
+            'incorrect2': '❌ OCSP is not a file transfer protocol.',
+            'incorrect3': '❌ OCSP is not a routing protocol.'
+          }
+        },
+        {
+          question: 'What is HSTS (HTTP Strict Transport Security)?',
+          options: [
+            { value: 'correct', label: 'A policy that forces browsers to only use HTTPS connections' },
+            { value: 'incorrect1', label: 'A policy that allows both HTTP and HTTPS' },
+            { value: 'incorrect2', label: 'A policy that disables all security features' },
+            { value: 'incorrect3', label: 'A policy that only works on local networks' }
+          ],
+          correctFeedback: '✅ Correct! HSTS enforces HTTPS-only connections.',
+          incorrectFeedback: {
+            'incorrect1': '❌ HSTS prevents HTTP, it doesn\'t allow both.',
+            'incorrect2': '❌ HSTS enhances security, it doesn\'t disable it.',
+            'incorrect3': '❌ HSTS works globally, not just locally.'
+          }
+        },
+        {
+          question: 'What is a certificate chain?',
+          options: [
+            { value: 'correct', label: 'A sequence of certificates from root CA to the website certificate' },
+            { value: 'incorrect1', label: 'A physical chain used for security' },
+            { value: 'incorrect2', label: 'A type of encryption algorithm' },
+            { value: 'incorrect3', label: 'A web development framework' }
+          ],
+          correctFeedback: '✅ Correct! The certificate chain links trust from root CA to the site.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not a physical chain.',
+            'incorrect2': '❌ Not an encryption algorithm.',
+            'incorrect3': '❌ Not a development framework.'
+          }
+        },
+        {
+          question: 'Why is it dangerous to ignore SSL certificate warnings?',
+          options: [
+            { value: 'correct', label: 'It exposes you to man-in-the-middle attacks and data theft' },
+            { value: 'incorrect1', label: 'It causes the website to load slower' },
+            { value: 'incorrect2', label: 'It drains your battery faster' },
+            { value: 'incorrect3', label: 'It deletes your browser history' }
+          ],
+          correctFeedback: '✅ Correct! Ignoring SSL warnings enables MITM attacks.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Security warnings don\'t affect loading speed.',
+            'incorrect2': '❌ Not related to battery life.',
+            'incorrect3': '❌ Doesn\'t delete browser history.'
+          }
+        }
+      ],
+      'mixed-content': [
+        {
+          question: 'What is mixed content?',
+          options: [
+            { value: 'correct', label: 'Loading HTTP resources on a page served over HTTPS' },
+            { value: 'incorrect1', label: 'Mixing different programming languages' },
+            { value: 'incorrect2', label: 'Combining video and audio content' },
+            { value: 'incorrect3', label: 'Using both CSS and JavaScript' }
+          ],
+          correctFeedback: '✅ Correct! Mixed content is HTTP resources on an HTTPS page.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about programming languages.',
+            'incorrect2': '❌ Not about media types.',
+            'incorrect3': '❌ Not about web technologies.'
+          }
+        },
+        {
+          question: 'What is the danger of mixed content?',
+          options: [
+            { value: 'correct', label: 'Attackers can intercept and modify HTTP resources' },
+            { value: 'incorrect1', label: 'The page will not load at all' },
+            { value: 'incorrect2', label: 'The page loads slower than usual' },
+            { value: 'incorrect3', label: 'The page uses more data' }
+          ],
+          correctFeedback: '✅ Correct! HTTP resources are vulnerable to interception.',
+          incorrectFeedback: {
+            'incorrect1': '❌ The page usually loads, but with security risks.',
+            'incorrect2': '❌ Speed is not the primary concern.',
+            'incorrect3': '❌ Data usage is not the main security issue.'
+          }
+        },
+        {
+          question: 'What is the difference between mixed active content and mixed passive content?',
+          options: [
+            { value: 'correct', label: 'Active content (scripts) can change the page; passive content (images) cannot' },
+            { value: 'incorrect1', label: 'Active content is always blocked; passive content is always allowed' },
+            { value: 'incorrect2', label: 'Active content is from external sites; passive content is local' },
+            { value: 'incorrect3', label: 'There is no difference' }
+          ],
+          correctFeedback: '✅ Correct! Active content executes code, passive content doesn\'t.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Both can be blocked depending on browser policies.',
+            'incorrect2': '❌ Not about external vs local.',
+            'incorrect3': '❌ There is a significant difference.'
+          }
+        },
+        {
+          question: 'How do browsers typically handle mixed active content?',
+          options: [
+            { value: 'correct', label: 'They block it by default for security reasons' },
+            { value: 'incorrect1', label: 'They allow it without any warning' },
+            { value: 'incorrect2', label: 'They automatically upgrade it to HTTPS' },
+            { value: 'incorrect3', label: 'They display it in a separate window' }
+          ],
+          correctFeedback: '✅ Correct! Browsers block mixed active content for security.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Browsers do provide warnings.',
+            'incorrect2': '❌ Not automatically, though some may attempt upgrade.',
+            'incorrect3': '❌ Not in a separate window.'
+          }
+        },
+        {
+          question: 'What is the best practice for fixing mixed content issues?',
+          options: [
+            { value: 'correct', label: 'Load all resources over HTTPS' },
+            { value: 'incorrect1', label: 'Disable HTTPS on the main page' },
+            { value: 'incorrect2', label: 'Ignore the warnings' },
+            { value: 'incorrect3', label: 'Use HTTP for everything' }
+          ],
+          correctFeedback: '✅ Correct! All resources should use HTTPS.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Disabling HTTPS makes everything less secure.',
+            'incorrect2': '❌ Ignoring warnings doesn\'t fix the issue.',
+            'incorrect3': '❌ HTTP is less secure than HTTPS.'
+          }
+        },
+        {
+          question: 'What is Content Security Policy (CSP)?',
+          options: [
+            { value: 'correct', label: 'A security policy that can enforce HTTPS for resources' },
+            { value: 'incorrect1', label: 'A policy about website content moderation' },
+            { value: 'incorrect2', label: 'A policy for social media content' },
+            { value: 'incorrect3', label: 'A policy about content copyright' }
+          ],
+          correctFeedback: '✅ Correct! CSP can enforce HTTPS for loading resources.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about content moderation.',
+            'incorrect2': '❌ Not for social media.',
+            'incorrect3': '❌ Not about copyright.'
+          }
+        },
+        {
+          question: 'Why is it risky to allow mixed content?',
+          options: [
+            { value: 'correct', label: 'It allows potential attackers to inject malicious code' },
+            { value: 'incorrect1', label: 'It increases page loading time' },
+            { value: 'incorrect2', label: 'It uses more bandwidth' },
+            { value: 'incorrect3', label: 'It causes display issues' }
+          ],
+          correctFeedback: '✅ Correct! Mixed content can enable code injection attacks.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Performance is not the main security risk.',
+            'incorrect2': '❌ Bandwidth is not the primary concern.',
+            'incorrect3': '❌ Display issues are minor compared to security.'
+          }
+        },
+        {
+          question: 'What is a man-in-the-middle attack in the context of mixed content?',
+          options: [
+            { value: 'correct', label: 'An attacker intercepts and modifies HTTP resources' },
+            { value: 'incorrect1', label: 'An attacker changes the website\'s design' },
+            { value: 'incorrect2', label: 'An attacker steals cookies only' },
+            { value: 'incorrect3', label: 'An attacker blocks the website' }
+          ],
+          correctFeedback: '✅ Correct! MITM can intercept and modify HTTP resources.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not just about design changes.',
+            'incorrect2': '❌ Can steal more than just cookies.',
+            'incorrect3': '❌ Not about blocking access.'
+          }
+        },
+        {
+          question: 'How can web developers detect mixed content issues?',
+          options: [
+            { value: 'correct', label: 'Use browser developer tools and security scanning tools' },
+            { value: 'incorrect1', label: 'Check the page visually' },
+            { value: 'incorrect2', label: 'Ask users to report issues' },
+            { value: 'incorrect3', label: 'Look for broken images' }
+          ],
+          correctFeedback: '✅ Correct! Dev tools and scanners can detect mixed content.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Visual inspection may miss security issues.',
+            'incorrect2': '❌ User reports are less reliable.',
+            'incorrect3': '❌ Broken images may not indicate all mixed content.'
+          }
+        },
+        {
+          question: 'What should you do when you see a mixed content warning?',
+          options: [
+            { value: 'correct', label: 'Do not enter sensitive information until the issue is resolved' },
+            { value: 'incorrect1', label: 'Continue as normal' },
+            { value: 'incorrect2', label: 'Disable your browser\'s security features' },
+            { value: 'incorrect3', label: 'Switch to a different browser' }
+          ],
+          correctFeedback: '✅ Correct! Avoid entering sensitive data on pages with mixed content.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not safe to continue as normal.',
+            'incorrect2': '❌ Never disable security features.',
+            'incorrect3': '❌ The issue is with the website, not the browser.'
+          }
+        }
+      ],
+      'phishing': [
+        {
+          question: 'What is phishing?',
+          options: [
+            { value: 'correct', label: 'A cyberattack where attackers impersonate legitimate websites to steal information' },
+            { value: 'incorrect1', label: 'A type of fishing in the ocean' },
+            { value: 'incorrect2', label: 'A harmless internet joke' },
+            { value: 'incorrect3', label: 'A type of software update' }
+          ],
+          correctFeedback: '✅ Correct! Phishing is a cyberattack to steal personal information.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about real fishing.',
+            'incorrect2': '❌ Phishing is not harmless.',
+            'incorrect3': '❌ Not related to software updates.'
+          }
+        },
+        {
+          question: 'How can you identify a phishing website?',
+          options: [
+            { value: 'correct', label: 'Check the URL carefully for subtle misspellings' },
+            { value: 'incorrect1', label: 'Trust the website\'s design' },
+            { value: 'incorrect2', label: 'Click on all links to test them' },
+            { value: 'incorrect3', label: 'Enter your email to test' }
+          ],
+          correctFeedback: '✅ Correct! Phishing URLs often have subtle misspellings.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Design can be copied exactly.',
+            'incorrect2': '❌ Clicking unknown links is dangerous.',
+            'incorrect3': '❌ Never enter information to "test".'
+          }
+        },
+        {
+          question: 'What is Google Safe Browsing?',
+          options: [
+            { value: 'correct', label: 'A service that flags websites with malware or phishing' },
+            { value: 'incorrect1', label: 'A web browser' },
+            { value: 'incorrect2', label: 'A search engine' },
+            { value: 'incorrect3', label: 'A social media platform' }
+          ],
+          correctFeedback: '✅ Correct! Google Safe Browsing flags dangerous websites.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not a browser.',
+            'incorrect2': '❌ Not a search engine.',
+            'incorrect3': '❌ Not a social media platform.'
+          }
+        },
+        {
+          question: 'What should you do if you suspect a phishing attempt?',
+          options: [
+            { value: 'correct', label: 'Do not click any links and report the site' },
+            { value: 'incorrect1', label: 'Enter fake information to confuse the attacker' },
+            { value: 'incorrect2', label: 'Share the link with friends to warn them' },
+            { value: 'incorrect3', label: 'Click the links to see what happens' }
+          ],
+          correctFeedback: '✅ Correct! Never click links in suspected phishing attempts.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Never interact with phishing sites.',
+            'incorrect2': '❌ Sharing phishing links can endanger others.',
+            'incorrect3': '❌ Never click suspicious links.'
+          }
+        },
+        {
+          question: 'What is a common technique used in phishing attacks?',
+          options: [
+            { value: 'correct', label: 'Creating fake websites that look legitimate' },
+            { value: 'incorrect1', label: 'Sending physical mail' },
+            { value: 'incorrect2', label: 'Making phone calls only' },
+            { value: 'incorrect3', label: 'Using advanced hacking tools' }
+          ],
+          correctFeedback: '✅ Correct! Phishing uses fake websites to deceive users.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Phishing is primarily digital, not physical.',
+            'incorrect2': '❌ Can happen via email, not just phone.',
+            'incorrect3': '❌ Phishing relies on deception, not advanced tools.'
+          }
+        },
+        {
+          question: 'What is email spoofing?',
+          options: [
+            { value: 'correct', label: 'Faking the sender\'s email address to appear legitimate' },
+            { value: 'incorrect1', label: 'Encrypting email content' },
+            { value: 'incorrect2', label: 'Sending mass emails' },
+            { value: 'incorrect3', label: 'Deleting emails' }
+          ],
+          correctFeedback: '✅ Correct! Email spoofing fakes the sender\'s address.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about encryption.',
+            'incorrect2': '❌ Not about mass sending.',
+            'incorrect3': '❌ Not about deleting.'
+          }
+        },
+        {
+          question: 'Why is it important to check the domain name in a URL?',
+          options: [
+            { value: 'correct', label: 'Phishing sites often use similar-looking domains' },
+            { value: 'incorrect1', label: 'It helps you remember the site' },
+            { value: 'incorrect2', label: 'It determines the page color' },
+            { value: 'incorrect3', label: 'It affects loading speed' }
+          ],
+          correctFeedback: '✅ Correct! Phishing uses visually similar domains to deceive.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about remembering.',
+            'incorrect2': '❌ Not about page color.',
+            'incorrect3': '❌ Not about loading speed.'
+          }
+        },
+        {
+          question: 'What is "spear phishing"?',
+          options: [
+            { value: 'correct', label: 'A targeted phishing attack aimed at a specific person or organization' },
+            { value: 'incorrect1', label: 'Phishing that uses a spear as a metaphor' },
+            { value: 'incorrect2', label: 'A type of email filter' },
+            { value: 'incorrect3', label: 'Phishing that only uses social media' }
+          ],
+          correctFeedback: '✅ Correct! Spear phishing targets specific individuals or groups.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not a metaphor for a physical spear.',
+            'incorrect2': '❌ Not a type of email filter.',
+            'incorrect3': '❌ Can use various channels, not just social media.'
+          }
+        },
+        {
+          question: 'What is multi-factor authentication (MFA)?',
+          options: [
+            { value: 'correct', label: 'Using multiple verification methods to secure access' },
+            { value: 'incorrect1', label: 'Having multiple passwords' },
+            { value: 'incorrect2', label: 'Using multiple browsers' },
+            { value: 'incorrect3', label: 'Having multiple accounts' }
+          ],
+          correctFeedback: '✅ Correct! MFA uses multiple verification methods.',
+          incorrectFeedback: {
+            'incorrect1': '❌ MFA is not about multiple passwords.',
+            'incorrect2': '❌ Not about multiple browsers.',
+            'incorrect3': '❌ Not about multiple accounts.'
+          }
+        },
+        {
+          question: 'How can you report a suspected phishing site?',
+          options: [
+            { value: 'correct', label: 'Report to Google Safe Browsing or your browser\'s reporting tool' },
+            { value: 'incorrect1', label: 'Post about it on social media' },
+            { value: 'incorrect2', label: 'Send an email to everyone' },
+            { value: 'incorrect3', label: 'Ignore it and let others find out' }
+          ],
+          correctFeedback: '✅ Correct! Reporting helps protect other users.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Social media is not an official reporting channel.',
+            'incorrect2': '❌ Mass emails are not effective reporting.',
+            'incorrect3': '❌ Ignoring the problem doesn\'t help.'
+          }
+        }
+      ],
+      'password-breach': [
+        {
+          question: 'What does a password breach mean?',
+          options: [
+            { value: 'correct', label: 'Your password has been exposed in a data breach' },
+            { value: 'incorrect1', label: 'Your password is too weak' },
+            { value: 'incorrect2', label: 'Your password has been changed' },
+            { value: 'incorrect3', label: 'Your password is stored in plain text' }
+          ],
+          correctFeedback: '✅ Correct! A breach means your password was exposed in a data leak.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Weak password is different from a breach.',
+            'incorrect2': '❌ A breach doesn\'t mean the password was changed.',
+            'incorrect3': '❌ This is about exposure, not storage method.'
+          }
+        },
+        {
+          question: 'What should you do immediately after learning about a password breach?',
+          options: [
+            { value: 'correct', label: 'Change your password and enable 2FA' },
+            { value: 'incorrect1', label: 'Continue using the same password' },
+            { value: 'incorrect2', label: 'Share the news on social media' },
+            { value: 'incorrect3', label: 'Ignore it if it\'s an old account' }
+          ],
+          correctFeedback: '✅ Correct! Immediately change passwords and enable 2FA.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Never continue using a breached password.',
+            'incorrect2': '❌ Focus on securing accounts, not social media.',
+            'incorrect3': '❌ All affected accounts should be secured.'
+          }
+        },
+        {
+          question: 'What is credential stuffing?',
+          options: [
+            { value: 'correct', label: 'Using stolen credentials to gain unauthorized access to accounts' },
+            { value: 'incorrect1', label: 'Organizing your passwords in a folder' },
+            { value: 'incorrect2', label: 'Sharing passwords with others' },
+            { value: 'incorrect3', label: 'Writing down passwords' }
+          ],
+          correctFeedback: '✅ Correct! Credential stuffing uses stolen credentials to break into accounts.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about organizing passwords.',
+            'incorrect2': '❌ Not about sharing passwords.',
+            'incorrect3': '❌ Not about writing down passwords.'
+          }
+        },
+        {
+          question: 'Why should you never reuse passwords?',
+          options: [
+            { value: 'correct', label: 'A breach on one site compromises all accounts with the same password' },
+            { value: 'incorrect1', label: 'It\'s difficult to remember different passwords' },
+            { value: 'incorrect2', label: 'It takes longer to log in' },
+            { value: 'incorrect3', label: 'It uses more storage' }
+          ],
+          correctFeedback: '✅ Correct! Password reuse makes all accounts vulnerable.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Difficulty remembering is not the main issue.',
+            'incorrect2': '❌ Not about login speed.',
+            'incorrect3': '❌ Not about storage.'
+          }
+        },
+        {
+          question: 'What is a password manager?',
+          options: [
+            { value: 'correct', label: 'A tool that securely stores and generates strong passwords' },
+            { value: 'incorrect1', label: 'A physical device that holds passwords' },
+            { value: 'incorrect2', label: 'A tool that steals passwords' },
+            { value: 'incorrect3', label: 'A type of antivirus software' }
+          ],
+          correctFeedback: '✅ Correct! Password managers store and generate strong passwords.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Typically software, not physical devices.',
+            'incorrect2': '❌ Password managers are legitimate security tools.',
+            'incorrect3': '❌ Not antivirus software.'
+          }
+        },
+        {
+          question: 'What is two-factor authentication (2FA)?',
+          options: [
+            { value: 'correct', label: 'A security method requiring two forms of verification' },
+            { value: 'incorrect1', label: 'Using two different passwords' },
+            { value: 'incorrect2', label: 'Having two email accounts' },
+            { value: 'incorrect3', label: 'Using two different browsers' }
+          ],
+          correctFeedback: '✅ Correct! 2FA requires two different verification methods.',
+          incorrectFeedback: {
+            'incorrect1': '❌ 2FA is not two passwords.',
+            'incorrect2': '❌ Not about two email accounts.',
+            'incorrect3': '❌ Not about two browsers.'
+          }
+        },
+        {
+          question: 'How can you check if your password has been breached?',
+          options: [
+            { value: 'correct', label: 'Use tools like Have I Been Pwned to check' },
+            { value: 'incorrect1', label: 'Ask your friends if they saw your password' },
+            { value: 'incorrect2', label: 'Post your password online to test' },
+            { value: 'incorrect3', label: 'Wait for an alert from the website' }
+          ],
+          correctFeedback: '✅ Correct! Services like Have I Been Pwned check for breaches.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Friends won\'t know if your password is breached.',
+            'incorrect2': '❌ Never post your password online.',
+            'incorrect3': '❌ You shouldn\'t rely solely on website alerts.'
+          }
+        },
+        {
+          question: 'What makes a password strong?',
+          options: [
+            { value: 'correct', label: 'Long, unique, and uses a mix of characters' },
+            { value: 'incorrect1', label: 'Short and easy to remember' },
+            { value: 'incorrect2', label: 'Based on your personal information' },
+            { value: 'incorrect3', label: 'Using common words' }
+          ],
+          correctFeedback: '✅ Correct! Strong passwords are long, unique, and complex.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Short passwords are easily cracked.',
+            'incorrect2': '❌ Personal info is easily guessable.',
+            'incorrect3': '❌ Common words are weak.'
+          }
+        },
+        {
+          question: 'What is a phishing email in the context of password breaches?',
+          options: [
+            { value: 'correct', label: 'An email that tries to trick you into revealing your credentials' },
+            { value: 'incorrect1', label: 'An email about your password being secure' },
+            { value: 'incorrect2', label: 'An email from a password manager' },
+            { value: 'incorrect3', label: 'An email with a strong password suggestion' }
+          ],
+          correctFeedback: '✅ Correct! Phishing emails trick you into revealing credentials.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about password security status.',
+            'incorrect2': '❌ Could be legitimate, but check carefully.',
+            'incorrect3': '❌ Not about password suggestions.'
+          }
+        },
+        {
+          question: 'How often should you change your passwords?',
+          options: [
+            { value: 'correct', label: 'When there\'s evidence of a breach or at regular intervals' },
+            { value: 'incorrect1', label: 'Every day' },
+            { value: 'incorrect2', label: 'Every week' },
+            { value: 'incorrect3', label: 'Never, if they are strong enough' }
+          ],
+          correctFeedback: '✅ Correct! Change passwords when compromised or at regular intervals.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Daily changes are excessive and may lead to weak passwords.',
+            'incorrect2': '❌ Weekly is too frequent for most cases.',
+            'incorrect3': '❌ Even strong passwords should be changed periodically.'
+          }
+        }
+      ],
+      'outdated-browser': [
+        {
+          question: 'Why is it important to keep your browser updated?',
+          options: [
+            { value: 'correct', label: 'Updates fix security vulnerabilities and add new features' },
+            { value: 'incorrect1', label: 'Updates make the browser look different' },
+            { value: 'incorrect2', label: 'Updates are required by law' },
+            { value: 'incorrect3', label: 'Updates increase internet speed' }
+          ],
+          correctFeedback: '✅ Correct! Browser updates fix security issues and add features.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Updates are about security, not just appearance.',
+            'incorrect2': '❌ Not required by law.',
+            'incorrect3': '❌ Updates don\'t necessarily increase internet speed.'
+          }
+        },
+        {
+          question: 'What security risks come with outdated browsers?',
+          options: [
+            { value: 'correct', label: 'Known vulnerabilities that attackers can exploit' },
+            { value: 'incorrect1', label: 'Slightly slower performance' },
+            { value: 'incorrect2', label: 'No risk at all' },
+            { value: 'incorrect3', label: 'Only compatibility issues' }
+          ],
+          correctFeedback: '✅ Correct! Outdated browsers have known vulnerabilities.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Performance is not the main risk.',
+            'incorrect2': '❌ There are significant risks.',
+            'incorrect3': '❌ Security is a major concern, not just compatibility.'
+          }
+        },
+        {
+          question: 'What is a zero-day vulnerability?',
+          options: [
+            { value: 'correct', label: 'A vulnerability that is discovered before the vendor has released a fix' },
+            { value: 'incorrect1', label: 'A vulnerability that has existed for a long time' },
+            { value: 'incorrect2', label: 'A vulnerability that never gets fixed' },
+            { value: 'incorrect3', label: 'A vulnerability that only affects one browser' }
+          ],
+          correctFeedback: '✅ Correct! Zero-days are vulnerabilities without available patches.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Zero-days are newly discovered.',
+            'incorrect2': '❌ They eventually get fixed.',
+            'incorrect3': '❌ Can affect multiple browsers.'
+          }
+        },
+        {
+          question: 'How do browser vendors disclose security vulnerabilities?',
+          options: [
+            { value: 'correct', label: 'Through security advisories and release notes' },
+            { value: 'incorrect1', label: 'Through social media only' },
+            { value: 'incorrect2', label: 'Through newspaper articles' },
+            { value: 'incorrect3', label: 'They keep vulnerabilities secret' }
+          ],
+          correctFeedback: '✅ Correct! Vendors disclose via security advisories.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not only through social media.',
+            'incorrect2': '❌ Not mainly through newspapers.',
+            'incorrect3': '❌ They do disclose vulnerabilities.'
+          }
+        },
+        {
+          question: 'What is automatic browser update?',
+          options: [
+            { value: 'correct', label: 'A feature that automatically downloads and installs updates' },
+            { value: 'incorrect1', label: 'A manual process to update the browser' },
+            { value: 'incorrect2', label: 'An update that only installs when you restart the computer' },
+            { value: 'incorrect3', label: 'An update that requires paid subscription' }
+          ],
+          correctFeedback: '✅ Correct! Automatic updates install without manual intervention.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Automatic means it happens without manual action.',
+            'incorrect2': '❌ May not require restart.',
+            'incorrect3': '❌ No paid subscription required.'
+          }
+        },
+        {
+          question: 'What is a security patch?',
+          options: [
+            { value: 'correct', label: 'A software update that fixes security vulnerabilities' },
+            { value: 'incorrect1', label: 'A tool to clean your browser history' },
+            { value: 'incorrect2', label: 'A plugin for better design' },
+            { value: 'incorrect3', label: 'A type of antivirus software' }
+          ],
+          correctFeedback: '✅ Correct! Security patches fix vulnerabilities.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not about browser history.',
+            'incorrect2': '❌ Not for design.',
+            'incorrect3': '❌ Not antivirus software.'
+          }
+        },
+        {
+          question: 'How can you check if your browser is up to date?',
+          options: [
+            { value: 'correct', label: 'Check the browser\'s "About" page for version information' },
+            { value: 'incorrect1', label: 'Ask a friend if your browser is updated' },
+            { value: 'incorrect2', label: 'Look at the browser icon' },
+            { value: 'incorrect3', label: 'Check the color of the browser' }
+          ],
+          correctFeedback: '✅ Correct! The "About" page shows the current version.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not reliable to ask friends.',
+            'incorrect2': '❌ Icon doesn\'t indicate version.',
+            'incorrect3': '❌ Color doesn\'t indicate version.'
+          }
+        },
+        {
+          question: 'What is the impact of using an outdated browser on security?',
+          options: [
+            { value: 'correct', label: 'Increased risk of malware and cyberattacks' },
+            { value: 'incorrect1', label: 'Decreased risk because hackers ignore old browsers' },
+            { value: 'incorrect2', label: 'No impact on security' },
+            { value: 'incorrect3', label: 'Improved security because old browsers are not targeted' }
+          ],
+          correctFeedback: '✅ Correct! Outdated browsers have higher risk of attacks.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Hackers often target older browsers for vulnerabilities.',
+            'incorrect2': '❌ There is a significant security impact.',
+            'incorrect3': '❌ Outdated browsers are more vulnerable, not less.'
+          }
+        },
+        {
+          question: 'What should you do if your browser is outdated?',
+          options: [
+            { value: 'correct', label: 'Update to the latest version immediately' },
+            { value: 'incorrect1', label: 'Continue using it, it\'s fine' },
+            { value: 'incorrect2', label: 'Use a different outdated browser' },
+            { value: 'incorrect3', label: 'Ignore the update notifications' }
+          ],
+          correctFeedback: '✅ Correct! Always update to the latest version.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Not fine to use outdated browsers.',
+            'incorrect2': '❌ Switching to another outdated browser doesn\'t help.',
+            'incorrect3': '❌ Never ignore update notifications.'
+          }
+        },
+        {
+          question: 'What is the best practice for maintaining browser security?',
+          options: [
+            { value: 'correct', label: 'Enable automatic updates and regularly check for updates' },
+            { value: 'incorrect1', label: 'Disable all security features' },
+            { value: 'incorrect2', label: 'Use the browser without any extensions' },
+            { value: 'incorrect3', label: 'Only update when there\'s a problem' }
+          ],
+          correctFeedback: '✅ Correct! Automatic updates and regular checking is best practice.',
+          incorrectFeedback: {
+            'incorrect1': '❌ Never disable security features.',
+            'incorrect2': '❌ Extensions are not the main concern.',
+            'incorrect3': '❌ Update proactively, not only when there\'s a problem.'
+          }
+        }
+      ]
+    };
+
+    const knowledgeSubmit = document.getElementById('knowledgeSubmit');
+    const knowledgeFeedback = document.getElementById('knowledgeFeedback');
+    const knowledgeQuestion = document.getElementById('knowledgeQuestion');
+    const knowledgeOptions = document.getElementById('knowledgeOptions');
+    const knowledgeTitle = document.getElementById('knowledgeTitle');
+    const knowledgeSubtitle = document.getElementById('knowledgeSubtitle');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+
+    function renderQuestion(warningId, index) {
+      const questions = knowledgeQuestions[warningId];
+      if (!questions || index >= questions.length) {
+        showKnowledgeCompletion(warningId);
+        return;
+      }
+
+      const q = questions[index];
+      knowledgeQuestion.textContent = q.question;
+      
+      knowledgeOptions.innerHTML = '';
+      q.options.forEach(opt => {
+        const label = document.createElement('label');
+        label.className = 'knowledge-option';
+        label.innerHTML = `
+          <input type="radio" name="knowledge" value="${opt.value}" />
+          <span class="knowledge-label">${opt.label}</span>
+        `;
+        knowledgeOptions.appendChild(label);
+      });
+
+      progressText.textContent = `Question ${index + 1} of ${questions.length}`;
+      progressFill.style.width = `${((index + 1) / questions.length) * 100}%`;
+
+      knowledgeFeedback.textContent = '';
+      knowledgeFeedback.className = 'knowledge-feedback';
+      knowledgeSubmit.disabled = false;
+      knowledgeSubmit.style.opacity = '1';
+      document.querySelectorAll('input[name="knowledge"]').forEach(r => r.checked = false);
+    }
+
+    function showKnowledgeCompletion(warningId) {
+      const correctCount = knowledgeAnswers.filter(a => a === 'correct').length;
+      const total = knowledgeAnswers.length;
+      const percentage = Math.round((correctCount / total) * 100);
+      
+      // Save to localStorage
+      saveKnowledgeResult(correctCount, total - correctCount, total, warningId);
+      
+      knowledgeOverlay.classList.remove('active');
+      showScoreResult(correctCount, total - correctCount, total, percentage);
+    }
+
+  function saveKnowledgeResult(correct, wrong, total, topic) {
+    try {
+        const report = JSON.parse(localStorage.getItem('knowledgeReport') || '{"correct":0,"wrong":0,"total":0,"history":[],"lastAttempt":null}');
+        
+        // Update totals
+        report.correct += correct;
+        report.wrong += wrong;
+        report.total += total;
+        report.lastAttempt = new Date().toLocaleString();
+        
+        // Get the questions from the current knowledge check
+        const questions = knowledgeQuestions[currentWarningId] || [];
+        const questionDetails = [];
+        
+        // Build detailed question data from the knowledgeAnswers array
+        // knowledgeAnswers contains 'correct' or 'incorrect1', 'incorrect2', etc.
+        for (let i = 0; i < knowledgeAnswers.length && i < questions.length; i++) {
+            const isCorrect = knowledgeAnswers[i] === 'correct';
+            questionDetails.push({
+                question: questions[i].question,
+                correct: isCorrect,
+                userAnswer: knowledgeAnswers[i] || 'unknown'
+            });
+        }
+        
+        // Add to history with detailed questions
+        report.history.push({
+            topic: topic || 'General',
+            correct: correct,
+            wrong: wrong,
+            total: total,
+            score: Math.round((correct / total) * 100),
+            date: new Date().toLocaleString(),
+            questions: questionDetails
+        });
+        
+        localStorage.setItem('knowledgeReport', JSON.stringify(report));
+        console.log('✅ Knowledge result saved with details:', { correct, wrong, total, topic, questionDetails });
+    } catch (e) {
+        console.error('Error saving knowledge result:', e);
+    }
+}
+
+    function showScoreResult(correct, wrong, total, percentage) {
+      const resultScore = document.getElementById('resultScore');
+      const resultCorrect = document.getElementById('resultCorrect');
+      const resultWrong = document.getElementById('resultWrong');
+      const resultTotal = document.getElementById('resultTotal');
+      const resultMessage = document.getElementById('resultMessage');
+      const resultRing = document.querySelector('.result-ring');
+      const resultIcon = document.getElementById('resultIcon');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultActions = document.getElementById('resultActions');
+
+      const circumference = 314.16;
+      const offset = circumference * (1 - percentage / 100);
+      resultRing.style.strokeDashoffset = offset;
+      const color = percentage >= 70 ? '#4ade80' : percentage >= 40 ? '#fbbf24' : '#f87171';
+      resultRing.style.stroke = color;
+
+      resultScore.textContent = percentage + '%';
+      resultCorrect.textContent = correct;
+      resultWrong.textContent = wrong;
+      resultTotal.textContent = total;
+      resultMessage.innerHTML = `You got ${correct} out of ${total} questions correct.`;
+
+      if (percentage >= 70) {
+        resultIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+        resultIcon.style.color = '#4ade80';
+        resultTitle.textContent = '🎉 Excellent Work!';
+        resultMessage.innerHTML += ' <strong style="color:#4ade80;">Great job!</strong>';
+      } else if (percentage >= 40) {
+        resultIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        resultIcon.style.color = '#fbbf24';
+        resultTitle.textContent = '💪 Keep Going!';
+        resultMessage.innerHTML += ' <strong style="color:#fbbf24;">You\'re almost there!</strong>';
+      } else {
+        resultIcon.innerHTML = '<i class="fas fa-graduation-cap"></i>';
+        resultIcon.style.color = '#f87171';
+        resultTitle.textContent = '📚 Need Improvement';
+        resultMessage.innerHTML += ' <strong style="color:#fbbf24;">Keep learning!</strong>';
+      }
+
+      if (percentage <= 50) {
+        resultActions.innerHTML = `
+          <button class="result-btn result-btn-learning" id="resultLearningBtn" style="width:100%;">
+            <i class="fas fa-graduation-cap"></i> Continue Learning
+          </button>
+        `;
+
+        document.getElementById('resultLearningBtn').addEventListener('click', function() {
+          scoreResultOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+          knowledgeAnswers = [];
+          currentQuestionIndex = 0;
+          window.location.href = 'learning.html';
+        });
+      } else {
+        resultActions.innerHTML = `
+          <button class="result-btn result-btn-primary" id="resultDoneBtn" style="width:100%;">
+            <i class="fas fa-check-circle"></i> Close
+          </button>
+        `;
+
+        document.getElementById('resultDoneBtn').addEventListener('click', function() {
+          scoreResultOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+          knowledgeAnswers = [];
+          currentQuestionIndex = 0;
+        });
+      }
+
+      scoreResultOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openKnowledgeDialog(warningId) {
+      const questions = knowledgeQuestions[warningId];
+      if (!questions) return;
+
+      currentQuestionIndex = 0;
+      knowledgeAnswers = [];
+      
+      knowledgeTitle.textContent = 'Test Your Understanding';
+      knowledgeSubtitle.textContent = `Answer ${questions.length} questions to test your knowledge.`;
+      
+      renderQuestion(warningId, 0);
+      knowledgeOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    knowledgeSubmit.addEventListener('click', function() {
+      const selected = document.querySelector('input[name="knowledge"]:checked');
+      if (!selected) {
+        knowledgeFeedback.textContent = '⚠️ Please select an answer before submitting.';
+        knowledgeFeedback.className = 'knowledge-feedback knowledge-error';
+        return;
+      }
+
+      const value = selected.value;
+      const questions = knowledgeQuestions[currentWarningId];
+      const q = questions[currentQuestionIndex];
+      
+      knowledgeAnswers.push(value);
+      
+      if (value === 'correct') {
+        knowledgeFeedback.textContent = q.correctFeedback;
+        knowledgeFeedback.className = 'knowledge-feedback knowledge-correct';
+      } else {
+        knowledgeFeedback.textContent = q.incorrectFeedback[value] || 'Incorrect. Review the material above.';
+        knowledgeFeedback.className = 'knowledge-feedback knowledge-incorrect';
+      }
+
+      this.disabled = true;
+      this.style.opacity = '0.5';
+
+      setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          renderQuestion(currentWarningId, currentQuestionIndex);
+        } else {
+          showKnowledgeCompletion(currentWarningId);
+        }
+        this.disabled = false;
+        this.style.opacity = '1';
+      }, 1500);
+    });
+
+    // ===== PREVENT CLOSING DIALOGS =====
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (knowledgeOverlay.classList.contains('active') || 
+            overlay.classList.contains('active') || 
+            scoreResultOverlay.classList.contains('active')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }
+    });
+
+    [knowledgeOverlay, overlay, scoreResultOverlay].forEach(dialog => {
+      if (dialog) {
+        dialog.addEventListener('click', function(e) {
+          if (e.target === this) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+          }
+        });
+      }
+    });
+  </script>
+  
+</body>
+</html>

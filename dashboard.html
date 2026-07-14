@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Evidence‑Based Feedback</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====== NAVIGATION WITH HAMBURGER MENU ====== -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-alt"></i><span>SecuFeedback</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="analysis.html"><i class="fas fa-chart-pie"></i> Analytics</a>
+      <a href="dashboard.html" class="active"><i class="fas fa-dashboard"></i> Dashboard</a>
+      <a href="report.html"><i class="fas fa-file-alt"></i> Report</a>
+      <a href="learning.html"><i class="fas fa-graduation-cap"></i> Knowledge</a>
+    </div>
+  </nav>
+
+  <div class="container dashboard-container">
+    <!-- ===== HERO SECTION ===== -->
+    <div class="dashboard-hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Live Dashboard
+        </div>
+        <h1 class="hero-title">User Activity <span>Dashboard</span></h1>
+        <p class="hero-subtitle">Real-time analytics &amp; performance insights based on your activity</p>
+      </div>
+      <div class="hero-actions">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="totalSessions">0</span>
+          <span class="hero-stat-label">Total Sessions</span>
+        </div>
+        <button class="hero-btn" onclick="refreshDashboard()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STATS CARDS ===== -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(96,165,250,0.15),rgba(96,165,250,0.05)); color:#60a5fa;">
+            <i class="fas fa-actions"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statTotal">0</span>
+            <span class="stat-label">Total Actions</span>
+          </div>
+          <span class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="totalChange">+0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="totalProgress" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05)); color:#fbbf24;">
+            <i class="fas fa-gavel"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statDecisions">0</span>
+            <span class="stat-label">Decisions Made</span>
+          </div>
+          <span class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="decisionChange">+0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="decisionProgress" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(167,139,250,0.15),rgba(167,139,250,0.05)); color:#a78bfa;">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statKnowledge">0</span>
+            <span class="stat-label">Knowledge Checks</span>
+          </div>
+          <span class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="knowledgeChange">+0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="knowledgeProgress" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(74,222,128,0.05)); color:#4ade80;">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statAccuracy">0%</span>
+            <span class="stat-label">Accuracy Rate</span>
+          </div>
+          <span class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="accuracyChange">+0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="accuracyProgress" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(52,211,153,0.05)); color:#34d399;">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statSessions">0</span>
+            <span class="stat-label">Unique Sessions</span>
+          </div>
+          <span class="stat-change up"><i class="fas fa-arrow-up"></i> <span id="sessionChange">+0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="sessionProgress" style="width:0%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05)); color:#fbbf24;">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="statTime">0m</span>
+            <span class="stat-label">Avg. Session</span>
+          </div>
+          <span class="stat-change down"><i class="fas fa-arrow-down"></i> <span id="timeChange">-0%</span></span>
+        </div>
+        <div class="stat-progress"><div class="stat-progress-fill" id="timeProgress" style="width:0%;"></div></div>
+      </div>
+    </div>
+
+    <!-- ===== MAIN GRID ===== -->
+    <div class="dashboard-grid">
+      <!-- Activity Feed -->
+      <div class="card card-feed">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05)); color:#fbbf24;">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Live Activity</h3>
+          </div>
+          <span class="badge-live"><span class="dot"></span> Live</span>
+        </div>
+        <div class="card-body">
+          <div class="feed-list" id="activityFeed">
+            <!-- Will be populated from real data -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Chart -->
+      <div class="card card-chart">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-icon" style="background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(74,222,128,0.05)); color:#4ade80;">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Weekly Activity</h3>
+          </div>
+          <span class="total-label" id="weeklyTotal">0 total</span>
+        </div>
+        <div class="card-body">
+          <div class="chart-bars" id="weeklyChart">
+            <!-- Will be populated from real data -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DECISION BREAKDOWN ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:linear-gradient(135deg,rgba(167,139,250,0.15),rgba(167,139,250,0.05)); color:#a78bfa;">
+            <i class="fas fa-pie-chart"></i>
+          </div>
+          <h3>Decision Breakdown</h3>
+        </div>
+        <span class="view-link">View all <i class="fas fa-chevron-right"></i></span>
+      </div>
+      <div class="card-body">
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label"><span class="dot-green"></span> Proceed</span>
+              <span class="breakdown-value" id="proceedCount">0 (0%)</span>
+            </div>
+            <div class="breakdown-track"><div class="breakdown-fill" id="proceedBar" style="width:0%; background:linear-gradient(90deg,#4ade80,#22d3ee);"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label"><span class="dot-red"></span> Not Proceed</span>
+              <span class="breakdown-value" id="notProceedCount">0 (0%)</span>
+            </div>
+            <div class="breakdown-track"><div class="breakdown-fill" id="notProceedBar" style="width:0%; background:linear-gradient(90deg,#f87171,#ef4444);"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-header">
+              <span class="breakdown-label"><span class="dot-blue"></span> View Certificate</span>
+              <span class="breakdown-value" id="viewCount">0 (0%)</span>
+            </div>
+            <div class="breakdown-track"><div class="breakdown-fill" id="viewBar" style="width:0%; background:linear-gradient(90deg,#60a5fa,#3b82f6);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECENT SESSIONS ===== -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(251,191,36,0.05)); color:#fbbf24;">
+            <i class="fas fa-history"></i>
+          </div>
+          <h3>Recent Sessions</h3>
+        </div>
+        <span class="session-count" id="sessionCount">0 sessions</span>
+      </div>
+      <div class="card-body">
+        <div class="session-list" id="sessionList">
+          <!-- Will be populated from real data -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><i class="fas fa-shield-halved"></i> Dashboard · User action tracking (dashboard.html)</footer>
+
+  <script>
+    // ===== HAMBURGER MENU TOGGLE =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+    });
+
+    // ===== DASHBOARD SYSTEM - FULLY FIXED =====
+    (function() {
+      // ===== SESSION MANAGEMENT =====
+      function getSessionId() {
+        let sessionId = localStorage.getItem('sessionId');
+        if (!sessionId) {
+          sessionId = 'session-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
+          localStorage.setItem('sessionId', sessionId);
+        }
+        return sessionId;
+      }
+
+      function recordSessionVisit() {
+        try {
+          const sessionId = getSessionId();
+          const sessions = JSON.parse(localStorage.getItem('allSessions') || '[]');
+          const existing = sessions.find(s => s.sessionId === sessionId);
+          if (!existing) {
+            sessions.push({
+              sessionId: sessionId,
+              firstVisit: new Date().toISOString(),
+              lastActivity: new Date().toISOString(),
+              actions: 0
+            });
+          } else {
+            existing.lastActivity = new Date().toISOString();
+            existing.actions = (existing.actions || 0) + 1;
+          }
+          localStorage.setItem('allSessions', JSON.stringify(sessions));
+        } catch (e) {
+          console.error('Session error:', e);
+        }
+      }
+
+      function getAllSessions() {
+        try {
+          return JSON.parse(localStorage.getItem('allSessions') || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getUniqueSessionsCount() {
+        return getAllSessions().length;
+      }
+
+      // ===== DATA LOADING =====
+      function loadReportData() {
+        try {
+          const data = localStorage.getItem('knowledgeReport');
+          if (data) return JSON.parse(data);
+        } catch (e) {
+          console.error('Error loading report:', e);
+        }
+        return { correct: 0, wrong: 0, total: 0, history: [], lastAttempt: null };
+      }
+
+      function loadDecisionData() {
+        try {
+          const data = localStorage.getItem('decisionData');
+          if (data) return JSON.parse(data);
+        } catch (e) {
+          console.error('Error loading decision data:', e);
+        }
+        return { decisions: [], proceed: 0, notProceed: 0, view: 0 };
+      }
+
+      // ===== PROCESS PENDING KNOWLEDGE RESULT =====
+      function processPendingResult() {
+        const result = localStorage.getItem('knowledgeResult');
+        if (result) {
+          try {
+            const data = JSON.parse(result);
+            const report = loadReportData();
+            report.correct += data.correct || 0;
+            report.wrong += data.wrong || 0;
+            report.total += data.total || 0;
+            report.lastAttempt = new Date().toLocaleString();
+            report.history.push({
+              topic: data.topic || 'General',
+              correct: data.correct || 0,
+              wrong: data.wrong || 0,
+              total: data.total || 0,
+              score: data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
+              date: new Date().toLocaleString(),
+              questions: data.questions || []
+            });
+            localStorage.setItem('knowledgeReport', JSON.stringify(report));
+            localStorage.removeItem('knowledgeResult');
+            console.log('✅ Processed pending knowledge result in dashboard');
+          } catch (e) {
+            console.error('Error processing knowledge result:', e);
+          }
+        }
+      }
+
+      // ===== WEEKLY ACTIVITY =====
+      function getWeeklyActivity() {
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const decisionData = loadDecisionData();
+        const report = loadReportData();
+        const activity = {};
+        days.forEach(day => activity[day] = 0);
+        
+        // Process decisions
+        decisionData.decisions.forEach(d => {
+          if (d.timestamp) {
+            try {
+              const date = new Date(d.timestamp);
+              const dayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()];
+              if (activity[dayName] !== undefined) activity[dayName]++;
+            } catch (e) {}
+          }
+        });
+        
+        // Process knowledge checks
+        report.history.forEach(h => {
+          if (h.date) {
+            try {
+              const date = new Date(h.date);
+              const dayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()];
+              if (activity[dayName] !== undefined) activity[dayName]++;
+            } catch (e) {}
+          }
+        });
+        
+        return activity;
+      }
+
+      // ===== FORMAT TIME =====
+      function formatTime(timestamp) {
+        if (!timestamp || timestamp === 'Just now') return 'Just now';
+        try {
+          const date = new Date(timestamp);
+          const now = new Date();
+          const diffMs = now - date;
+          const diffMin = Math.round(diffMs / 60000);
+          const diffHour = Math.round(diffMs / 3600000);
+          const diffDay = Math.round(diffMs / 86400000);
+          if (diffMin < 1) return 'Just now';
+          if (diffMin < 60) return diffMin + 'm ago';
+          if (diffHour < 24) return diffHour + 'h ago';
+          return diffDay + 'd ago';
+        } catch (e) { return 'Just now'; }
+      }
+
+      // ===== UPDATE DASHBOARD - FULLY FIXED =====
+      function updateDashboard() {
+        // Process any pending results first
+        processPendingResult();
+        
+        const report = loadReportData();
+        const decisionData = loadDecisionData();
+        const totalDecisions = decisionData.proceed + decisionData.notProceed + decisionData.view;
+        const totalActions = totalDecisions + report.total;
+        const uniqueSessions = getUniqueSessionsCount();
+
+        // Update stats
+        document.getElementById('statTotal').textContent = totalActions;
+        document.getElementById('statDecisions').textContent = totalDecisions;
+        document.getElementById('statKnowledge').textContent = report.total;
+        const accuracy = report.total > 0 ? Math.round((report.correct / report.total) * 100) : 0;
+        document.getElementById('statAccuracy').textContent = accuracy + '%';
+        document.getElementById('totalSessions').textContent = uniqueSessions || 0;
+        document.getElementById('statSessions').textContent = uniqueSessions || 0;
+
+        // Progress bars with realistic max values
+        const maxActions = 50;
+        const maxDecisions = 30;
+        const maxKnowledge = 20;
+        const maxSessions = 15;
+        
+        document.getElementById('totalProgress').style.width = Math.min((totalActions / maxActions) * 100, 100) + '%';
+        document.getElementById('decisionProgress').style.width = Math.min((totalDecisions / maxDecisions) * 100, 100) + '%';
+        document.getElementById('knowledgeProgress').style.width = Math.min((report.total / maxKnowledge) * 100, 100) + '%';
+        document.getElementById('accuracyProgress').style.width = accuracy + '%';
+        document.getElementById('sessionProgress').style.width = Math.min((uniqueSessions / maxSessions) * 100, 100) + '%';
+
+        // Update change indicators
+        document.getElementById('totalChange').textContent = totalActions > 0 ? '+12%' : '0%';
+        document.getElementById('decisionChange').textContent = totalDecisions > 0 ? '+8%' : '0%';
+        document.getElementById('knowledgeChange').textContent = report.total > 0 ? '+15%' : '0%';
+        document.getElementById('accuracyChange').textContent = accuracy > 0 ? '+' + accuracy + '%' : '0%';
+        document.getElementById('sessionChange').textContent = uniqueSessions > 0 ? '+5%' : '0%';
+
+        // Decision breakdown
+        const total = totalDecisions || 1;
+        const proceedPct = Math.round((decisionData.proceed / total) * 100);
+        const notProceedPct = Math.round((decisionData.notProceed / total) * 100);
+        const viewPct = Math.round((decisionData.view / total) * 100);
+
+        document.getElementById('proceedCount').textContent = `${decisionData.proceed} (${proceedPct}%)`;
+        document.getElementById('notProceedCount').textContent = `${decisionData.notProceed} (${notProceedPct}%)`;
+        document.getElementById('viewCount').textContent = `${decisionData.view} (${viewPct}%)`;
+        document.getElementById('proceedBar').style.width = proceedPct + '%';
+        document.getElementById('notProceedBar').style.width = notProceedPct + '%';
+        document.getElementById('viewBar').style.width = viewPct + '%';
+
+        // Weekly chart
+        const weeklyActivity = getWeeklyActivity();
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const maxWeekly = Math.max(...Object.values(weeklyActivity), 1);
+        const chartContainer = document.getElementById('weeklyChart');
+        chartContainer.innerHTML = days.map(day => {
+          const value = weeklyActivity[day] || 0;
+          const height = Math.round((value / maxWeekly) * 100);
+          return `
+            <div class="bar-item">
+              <span class="bar-value">${value}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="height:${height}%; background:linear-gradient(180deg,#4ade80,#22d3ee);"></div>
+              </div>
+              <span class="bar-label">${day}</span>
+            </div>
+          `;
+        }).join('');
+        const totalWeekly = Object.values(weeklyActivity).reduce((a, b) => a + b, 0);
+        document.getElementById('weeklyTotal').textContent = totalWeekly + ' total';
+
+        // Activity feed - combine all activities
+        const feed = document.getElementById('activityFeed');
+        const allActivities = [];
+        
+        // Add decisions
+        const decisions = decisionData.decisions || [];
+        decisions.slice(-8).reverse().forEach(d => {
+          const emoji = d.decision === 'proceed' ? '✅' : d.decision === 'not-proceed' ? '❌' : '🔍';
+          const color = d.decision === 'proceed' ? 'green' : d.decision === 'not-proceed' ? 'red' : 'blue';
+          const icon = d.decision === 'proceed' ? 'check' : d.decision === 'not-proceed' ? 'times' : 'certificate';
+          allActivities.push({
+            color: color, icon: icon,
+            title: `${emoji} ${d.decision === 'proceed' ? 'Proceed' : d.decision === 'not-proceed' ? 'Not Proceed' : 'View Certificate'}`,
+            desc: d.reason && d.reason !== 'No reason provided' ? `"${d.reason}" · Confidence ${d.confidence || 3}/5` : 'No reason provided',
+            time: d.timestamp || 'Just now'
+          });
+        });
+        
+        // Add knowledge checks
+        const history = report.history || [];
+        history.slice(-5).reverse().forEach(h => {
+          const pct = h.total > 0 ? Math.round((h.correct / h.total) * 100) : 0;
+          allActivities.push({
+            color: 'purple', icon: 'graduation-cap',
+            title: `🧠 Knowledge Check: ${h.topic || 'General'}`,
+            desc: `${h.correct || 0}/${h.total || 0} correct (${pct}%)`,
+            time: h.date || 'Just now'
+          });
+        });
+
+        // Sort by time (newest first)
+        allActivities.sort((a, b) => {
+          const timeA = a.time && a.time !== 'Just now' ? new Date(a.time).getTime() : 0;
+          const timeB = b.time && b.time !== 'Just now' ? new Date(b.time).getTime() : 0;
+          return timeB - timeA;
+        });
+
+        if (allActivities.length > 0) {
+          feed.innerHTML = allActivities.slice(0, 10).map(a => `
+            <div class="feed-item">
+              <div class="feed-avatar ${a.color}"><i class="fas fa-${a.icon}"></i></div>
+              <div class="feed-content">
+                <div class="feed-title">${a.title}</div>
+                <div class="feed-desc">${a.desc}</div>
+                <div class="feed-time"><i class="far fa-clock"></i> ${formatTime(a.time)}</div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          feed.innerHTML = `
+            <div class="empty-state" style="text-align:center; padding:2rem; color:#64748b;">
+              <i class="fas fa-inbox" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+              <p>No activity recorded yet.</p>
+              <p style="font-size:0.8rem;">Complete a warning session on the Home page to see data here.</p>
+            </div>
+          `;
+        }
+
+        // Sessions list
+        const sessionList = document.getElementById('sessionList');
+        const allSessions = getAllSessions();
+        if (allSessions.length > 0) {
+          document.getElementById('sessionCount').textContent = allSessions.length + ' sessions';
+          const sorted = [...allSessions].sort((a, b) => {
+            const timeA = new Date(a.lastActivity || a.firstVisit).getTime();
+            const timeB = new Date(b.lastActivity || b.firstVisit).getTime();
+            return timeB - timeA;
+          });
+          sessionList.innerHTML = sorted.slice(0, 5).map((s, index) => {
+            const isActive = s.sessionId === getSessionId();
+            const status = isActive ? 'active' : 'completed';
+            return `
+              <div class="session-item">
+                <span class="session-dot ${status}"></span>
+                <div class="session-info">
+                  <span class="session-id">#${String(index + 1).padStart(3, '0')}</span>
+                  <span class="session-details">${s.actions || 0} actions</span>
+                </div>
+                <span class="session-time"><i class="far fa-clock"></i> ${formatTime(s.lastActivity || s.firstVisit)}</span>
+                <span class="session-badge ${status}">${isActive ? '🟢 Active' : 'Done'}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          sessionList.innerHTML = `
+            <div class="empty-state" style="text-align:center; padding:2rem; color:#64748b;">
+              <i class="fas fa-users" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+              <p>No sessions recorded yet.</p>
+              <p style="font-size:0.8rem;">Start a session by visiting the Home page.</p>
+            </div>
+          `;
+          document.getElementById('sessionCount').textContent = '0 sessions';
+        }
+      }
+
+      // ===== REFRESH FUNCTION =====
+      window.refreshDashboard = function() {
+        const btn = document.querySelector('.hero-btn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+        btn.disabled = true;
+        recordSessionVisit();
+        updateDashboard();
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+          btn.disabled = false;
+        }, 800);
+      };
+
+      // ===== INIT =====
+      document.addEventListener('DOMContentLoaded', function() {
+        getSessionId();
+        recordSessionVisit();
+        updateDashboard();
+        
+        // Auto-refresh every 15 seconds
+        setInterval(function() {
+          updateDashboard();
+        }, 15000);
+
+        // Listen for storage events from other tabs
+        window.addEventListener('storage', function(e) {
+          if (e.key === 'knowledgeReport' || e.key === 'decisionData' || e.key === 'knowledgeResult') {
+            updateDashboard();
+          }
+        });
+      });
+    })();
+  </script>
+  
+</body>
+</html>

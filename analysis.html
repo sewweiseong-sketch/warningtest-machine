@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis · Evidence‑Based Feedback</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====== NAVIGATION WITH HAMBURGER MENU ====== -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-alt"></i><span>SecuFeedback</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="analysis.html" class="active"><i class="fas fa-chart-pie"></i> Analysis</a>
+      <a href="dashboard.html"><i class="fas fa-dashboard"></i> Dashboard</a>
+      <a href="report.html"><i class="fas fa-file-alt"></i> Report</a>
+      <a href="learning.html"><i class="fas fa-graduation-cap"></i> Learning</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header">
+      <h1><i class="fas fa-chart-pie"></i> User Action Analysis</h1>
+      <span class="evidence-badge"><i class="fas fa-database"></i> <span id="totalActions">0</span> total actions</span>
+    </div>
+
+    <!-- ===== SUMMARY STATS ===== -->
+    <div class="analysis-stats" id="analysisStats">
+      <div class="stat-card stat-total">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Actions</div>
+        <div class="stat-icon"><i class="fas fa-actions"></i></div>
+      </div>
+      <div class="stat-card stat-decisions">
+        <div class="stat-number" id="statDecisions">0</div>
+        <div class="stat-label">Decisions Made</div>
+        <div class="stat-icon"><i class="fas fa-gavel"></i></div>
+      </div>
+      <div class="stat-card stat-knowledge">
+        <div class="stat-number" id="statKnowledge">0</div>
+        <div class="stat-label">Knowledge Checks</div>
+        <div class="stat-icon"><i class="fas fa-brain"></i></div>
+      </div>
+      <div class="stat-card stat-accuracy">
+        <div class="stat-number" id="statAccuracy">0%</div>
+        <div class="stat-label">Knowledge Accuracy</div>
+        <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+      </div>
+    </div>
+
+    <!-- ===== DECISION BREAKDOWN ===== -->
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <div class="analysis-card-header">
+          <h3><i class="fas fa-gavel" style="color:#60a5fa;"></i> Decision Breakdown</h3>
+        </div>
+        <div class="analysis-card-body">
+          <div class="decision-chart" id="decisionChart">
+            <div class="chart-bar-container">
+              <div class="chart-label">Proceed</div>
+              <div class="chart-bar-wrapper">
+                <div class="chart-bar chart-proceed" style="width: 0%;">0%</div>
+              </div>
+              <div class="chart-count" id="proceedCount">0</div>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-label">Not Proceed</div>
+              <div class="chart-bar-wrapper">
+                <div class="chart-bar chart-not-proceed" style="width: 0%;">0%</div>
+              </div>
+              <div class="chart-count" id="notProceedCount">0</div>
+            </div>
+            <div class="chart-bar-container">
+              <div class="chart-label">View Certificate</div>
+              <div class="chart-bar-wrapper">
+                <div class="chart-bar chart-view" style="width: 0%;">0%</div>
+              </div>
+              <div class="chart-count" id="viewCount">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CONFIDENCE DISTRIBUTION ===== -->
+      <div class="analysis-card">
+        <div class="analysis-card-header">
+          <h3><i class="fas fa-chart-bar" style="color:#fbbf24;"></i> Confidence Distribution</h3>
+        </div>
+        <div class="analysis-card-body">
+          <div class="confidence-chart" id="confidenceChart">
+            <div class="conf-item">
+              <span class="conf-label">1 (Very Uncertain)</span>
+              <div class="conf-bar-wrapper">
+                <div class="conf-bar" style="width: 0%; background: #ef4444;">0%</div>
+              </div>
+            </div>
+            <div class="conf-item">
+              <span class="conf-label">2</span>
+              <div class="conf-bar-wrapper">
+                <div class="conf-bar" style="width: 0%; background: #f97316;">0%</div>
+              </div>
+            </div>
+            <div class="conf-item">
+              <span class="conf-label">3</span>
+              <div class="conf-bar-wrapper">
+                <div class="conf-bar" style="width: 0%; background: #fbbf24;">0%</div>
+              </div>
+            </div>
+            <div class="conf-item">
+              <span class="conf-label">4</span>
+              <div class="conf-bar-wrapper">
+                <div class="conf-bar" style="width: 0%; background: #22d3ee;">0%</div>
+              </div>
+            </div>
+            <div class="conf-item">
+              <span class="conf-label">5 (Very Certain)</span>
+              <div class="conf-bar-wrapper">
+                <div class="conf-bar" style="width: 0%; background: #4ade80;">0%</div>
+              </div>
+            </div>
+          </div>
+          <div class="avg-confidence" id="avgConfidence">
+            <i class="fas fa-arrow-up" style="color:#4ade80;"></i>
+            Average Confidence: <strong>0.0 / 5</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== REASONS ANALYSIS ===== -->
+    <div class="analysis-card full-width">
+      <div class="analysis-card-header">
+        <h3><i class="fas fa-list-check" style="color:#a78bfa;"></i> Top Objective Reasons</h3>
+      </div>
+      <div class="analysis-card-body">
+        <div class="reasons-grid" id="reasonsGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== KNOWLEDGE CHECK PERFORMANCE ===== -->
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <div class="analysis-card-header">
+          <h3><i class="fas fa-brain" style="color:#a78bfa;"></i> Knowledge Check Performance</h3>
+        </div>
+        <div class="analysis-card-body">
+          <div class="knowledge-stats" id="knowledgeStats">
+            <div class="knowledge-stat">
+              <span class="ks-value" id="ksCorrect">0</span>
+              <span class="ks-label">Correct</span>
+            </div>
+            <div class="knowledge-stat">
+              <span class="ks-value" id="ksWrong">0</span>
+              <span class="ks-label">Wrong/Unsure</span>
+            </div>
+            <div class="knowledge-stat">
+              <span class="ks-value" id="ksTotal">0</span>
+              <span class="ks-label">Total Questions</span>
+            </div>
+            <div class="knowledge-stat">
+              <span class="ks-value" id="ksAccuracy">0%</span>
+              <span class="ks-label">Accuracy</span>
+            </div>
+          </div>
+          <div class="knowledge-breakdown" id="knowledgeBreakdown">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WARNING TYPE ANALYSIS ===== -->
+      <div class="analysis-card">
+        <div class="analysis-card-header">
+          <h3><i class="fas fa-triangle-exclamation" style="color:#f87171;"></i> Warning Type Analysis</h3>
+        </div>
+        <div class="analysis-card-body">
+          <div class="warning-breakdown" id="warningBreakdown">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="warning-trends" id="warningTrends">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECENT ACTIVITY LOG ===== -->
+    <div class="analysis-card full-width">
+      <div class="analysis-card-header">
+        <h3><i class="fas fa-clock" style="color:#fbbf24;"></i> Recent Activity Log</h3>
+        <span class="evidence-badge" style="font-size:0.7rem;"><i class="fas fa-sync-alt"></i> Live</span>
+      </div>
+      <div class="analysis-card-body">
+        <div class="activity-list" id="activityList">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><i class="fas fa-shield-halved"></i> Analysis page · All user actions recorded (analysis.html)</footer>
+
+  <script>
+    // ===== HAMBURGER MENU TOGGLE =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+    });
+
+    // ===== ANALYSIS SYSTEM =====
+    (function() {
+      // ===== LOAD DATA =====
+      function loadReportData() {
+        const data = localStorage.getItem('knowledgeReport');
+        if (data) {
+          return JSON.parse(data);
+        }
+        return {
+          correct: 0,
+          wrong: 0,
+          total: 0,
+          history: [],
+          lastAttempt: null
+        };
+      }
+
+      // ===== LOAD DECISION DATA =====
+      function loadDecisionData() {
+        const data = localStorage.getItem('decisionData');
+        if (data) {
+          return JSON.parse(data);
+        }
+        return {
+          decisions: [],
+          proceed: 0,
+          notProceed: 0,
+          view: 0
+        };
+      }
+
+      // ===== SAVE DECISION DATA =====
+      function saveDecisionData(data) {
+        localStorage.setItem('decisionData', JSON.stringify(data));
+      }
+
+      // ===== RECORD DECISION =====
+      window.recordDecision = function(decision, reason, confidence) {
+        const data = loadDecisionData();
+        data.decisions.push({
+          decision: decision,
+          reason: reason,
+          confidence: confidence,
+          timestamp: new Date().toLocaleString()
+        });
+        if (decision === 'proceed') data.proceed++;
+        else if (decision === 'not-proceed') data.notProceed++;
+        else if (decision === 'view') data.view++;
+        saveDecisionData(data);
+        updateAnalysis();
+      };
+
+      // ===== UPDATE ANALYSIS - FULLY FIXED =====
+      function updateAnalysis() {
+        const report = loadReportData();
+        const decisionData = loadDecisionData();
+        const totalDecisions = decisionData.proceed + decisionData.notProceed + decisionData.view;
+        const totalActions = totalDecisions + report.total;
+
+        // Update stats
+        document.getElementById('statTotal').textContent = totalActions;
+        document.getElementById('statDecisions').textContent = totalDecisions;
+        document.getElementById('statKnowledge').textContent = report.total;
+        document.getElementById('totalActions').textContent = totalActions;
+
+        const accuracy = report.total > 0 ? Math.round((report.correct / report.total) * 100) : 0;
+        document.getElementById('statAccuracy').textContent = accuracy + '%';
+
+        // Update decision chart
+        const proceedPct = totalDecisions > 0 ? Math.round((decisionData.proceed / totalDecisions) * 100) : 0;
+        const notProceedPct = totalDecisions > 0 ? Math.round((decisionData.notProceed / totalDecisions) * 100) : 0;
+        const viewPct = totalDecisions > 0 ? Math.round((decisionData.view / totalDecisions) * 100) : 0;
+
+        document.querySelector('.chart-proceed').style.width = proceedPct + '%';
+        document.querySelector('.chart-proceed').textContent = proceedPct + '%';
+        document.getElementById('proceedCount').textContent = decisionData.proceed;
+
+        document.querySelector('.chart-not-proceed').style.width = notProceedPct + '%';
+        document.querySelector('.chart-not-proceed').textContent = notProceedPct + '%';
+        document.getElementById('notProceedCount').textContent = decisionData.notProceed;
+
+        document.querySelector('.chart-view').style.width = viewPct + '%';
+        document.querySelector('.chart-view').textContent = viewPct + '%';
+        document.getElementById('viewCount').textContent = decisionData.view;
+
+        // Update confidence distribution - FIXED to handle multiple reasons
+        const confData = {1:0,2:0,3:0,4:0,5:0};
+        let totalConf = 0;
+        let totalConfDecisions = 0;
+        
+        decisionData.decisions.forEach(d => {
+          if (d.confidence) {
+            const conf = Math.min(Math.max(Math.round(d.confidence), 1), 5);
+            confData[conf] = (confData[conf] || 0) + 1;
+            totalConf += d.confidence;
+            totalConfDecisions++;
+          }
+        });
+        
+        const avgConf = totalConfDecisions > 0 ? (totalConf / totalConfDecisions).toFixed(1) : '0.0';
+
+        document.querySelectorAll('.conf-item').forEach((item, index) => {
+          const level = index + 1;
+          const count = confData[level] || 0;
+          const pct = totalConfDecisions > 0 ? Math.round((count / totalConfDecisions) * 100) : 0;
+          const bar = item.querySelector('.conf-bar');
+          bar.style.width = pct + '%';
+          bar.textContent = pct + '%';
+        });
+
+        document.getElementById('avgConfidence').innerHTML = `
+          <i class="fas fa-arrow-up" style="color:#4ade80;"></i>
+          Average Confidence: <strong>${avgConf} / 5</strong>
+        `;
+
+        // Update reasons grid - FIXED to handle comma-separated reasons
+        const reasonCounts = {};
+        decisionData.decisions.forEach(d => {
+          if (d.reason && d.reason !== 'No reason provided') {
+            // Split multiple reasons (comma separated from index.html)
+            const reasons = d.reason.split(', ');
+            reasons.forEach(r => {
+              reasonCounts[r] = (reasonCounts[r] || 0) + 1;
+            });
+          }
+        });
+        
+        const sortedReasons = Object.entries(reasonCounts).sort((a,b) => b[1] - a[1]);
+
+        const reasonsGrid = document.getElementById('reasonsGrid');
+        if (sortedReasons.length > 0) {
+          reasonsGrid.innerHTML = sortedReasons.map(([reason, count]) => {
+            const pct = totalDecisions > 0 ? Math.round((count / totalDecisions) * 100) : 0;
+            return `
+              <div class="reason-item">
+                <span class="reason-label">${reason}</span>
+                <div class="reason-bar-wrapper">
+                  <div class="reason-bar" style="width: ${Math.max(pct, 5)}%;">${pct}%</div>
+                </div>
+                <span class="reason-count">${count}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          reasonsGrid.innerHTML = `<div style="color:#64748b; padding:1rem; text-align:center;">No decisions recorded yet</div>`;
+        }
+
+        // Update knowledge stats
+        document.getElementById('ksCorrect').textContent = report.correct;
+        document.getElementById('ksWrong').textContent = report.wrong;
+        document.getElementById('ksTotal').textContent = report.total;
+        document.getElementById('ksAccuracy').textContent = accuracy + '%';
+
+        // Update knowledge breakdown by topic - FIXED
+        const topicData = {};
+        report.history.forEach(h => {
+          const topic = h.topic || 'General';
+          if (!topicData[topic]) {
+            topicData[topic] = { correct: 0, total: 0 };
+          }
+          topicData[topic].correct += h.correct || 0;
+          topicData[topic].total += h.total || 0;
+        });
+
+        const knowledgeBreakdown = document.getElementById('knowledgeBreakdown');
+        const topicColors = {
+          'Certificate Warnings': '#4ade80',
+          'cert-invalid': '#4ade80',
+          'Mixed Content': '#fbbf24',
+          'mixed-content': '#fbbf24',
+          'Phishing Warnings': '#f87171',
+          'phishing': '#f87171',
+          'password-breach': '#ef4444',
+          'outdated-browser': '#f59e0b'
+        };
+        
+        if (Object.keys(topicData).length > 0) {
+          knowledgeBreakdown.innerHTML = Object.entries(topicData).map(([topic, data]) => {
+            const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+            const color = topicColors[topic] || '#60a5fa';
+            return `
+              <div class="breakdown-item">
+                <span class="breakdown-label">${topic}</span>
+                <span class="breakdown-score">${pct}%</span>
+                <div class="breakdown-bar">
+                  <div class="breakdown-fill" style="width:${pct}%; background:${color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          knowledgeBreakdown.innerHTML = `<div style="color:#64748b; padding:0.5rem; text-align:center;">No knowledge checks completed</div>`;
+        }
+
+        // Update warning breakdown
+        const warningCounts = {};
+        report.history.forEach(h => {
+          const topic = h.topic || 'General';
+          if (!warningCounts[topic]) {
+            warningCounts[topic] = 0;
+          }
+          warningCounts[topic] += h.total || 0;
+        });
+
+        const warningBreakdown = document.getElementById('warningBreakdown');
+        const warningColors = {
+          'Certificate Warnings': '#ef4444',
+          'cert-invalid': '#ef4444',
+          'Mixed Content': '#f59e0b',
+          'mixed-content': '#f59e0b',
+          'Phishing Warnings': '#f87171',
+          'phishing': '#f87171',
+          'password-breach': '#ef4444',
+          'outdated-browser': '#f59e0b'
+        };
+        
+        if (Object.keys(warningCounts).length > 0) {
+          warningBreakdown.innerHTML = Object.entries(warningCounts).map(([topic, count]) => {
+            const color = warningColors[topic] || '#60a5fa';
+            return `
+              <div class="warning-stat">
+                <div class="warning-dot" style="background:${color};"></div>
+                <span class="warning-label">${topic}</span>
+                <span class="warning-count">${count}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          warningBreakdown.innerHTML = `<div style="color:#64748b; padding:0.5rem; text-align:center;">No warnings analyzed</div>`;
+        }
+
+        // Update warning trends
+        const trends = document.getElementById('warningTrends');
+        if (Object.keys(warningCounts).length > 0) {
+          const totalWarnings = Object.values(warningCounts).reduce((a,b) => a + b, 0);
+          trends.innerHTML = Object.entries(warningCounts).map(([topic, count]) => {
+            const pct = Math.round((count / totalWarnings) * 100);
+            const emoji = pct > 30 ? '📈' : '📊';
+            return `
+              <div class="trend-item">
+                <span>${emoji}</span>
+                <span>${topic}: ${count} warnings (${pct}%)</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          trends.innerHTML = `<div style="color:#64748b; padding:0.5rem; text-align:center;">No trend data available</div>`;
+        }
+
+        // Update activity list - IMPROVED sorting and display
+        const activityList = document.getElementById('activityList');
+        const allActivities = [];
+
+        // Add decisions to activity
+        decisionData.decisions.forEach(d => {
+          const emoji = d.decision === 'proceed' ? '✅' : d.decision === 'not-proceed' ? '❌' : '🔍';
+          allActivities.push({
+            type: 'decision',
+            emoji: emoji,
+            title: `${d.decision === 'proceed' ? 'Proceed' : d.decision === 'not-proceed' ? 'Not Proceed' : 'View Certificate'}`,
+            desc: d.reason && d.reason !== 'No reason provided' ? `Reasons: "${d.reason}" · Confidence: ${d.confidence}/5` : `Confidence: ${d.confidence}/5`,
+            time: d.timestamp || new Date().toISOString()
+          });
+        });
+
+        // Add knowledge checks to activity
+        report.history.forEach(h => {
+          const pct = h.total > 0 ? Math.round((h.correct / h.total) * 100) : 0;
+          allActivities.push({
+            type: 'knowledge',
+            emoji: '🧠',
+            title: `Knowledge Check: ${h.topic || 'General'}`,
+            desc: `${h.correct}/${h.total} correct (${pct}%)`,
+            time: h.date || new Date().toISOString()
+          });
+        });
+
+        // Sort by time (newest first) - FIXED sorting
+        allActivities.sort((a, b) => {
+          const timeA = a.time ? new Date(a.time).getTime() : 0;
+          const timeB = b.time ? new Date(b.time).getTime() : 0;
+          return timeB - timeA;
+        });
+
+        if (allActivities.length > 0) {
+          activityList.innerHTML = allActivities.slice(0, 15).map(a => `
+            <div class="activity-item">
+              <div class="activity-icon" style="background:${a.type === 'decision' ? 'rgba(96,165,250,0.1)' : 'rgba(167,139,250,0.1)'}; color:${a.type === 'decision' ? '#60a5fa' : '#a78bfa'};">
+                <i class="fas ${a.type === 'decision' ? 'fa-gavel' : 'fa-brain'}"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">${a.emoji} ${a.title}</div>
+                <div class="activity-desc">${a.desc}</div>
+                <div class="activity-meta"><i class="far fa-clock"></i> ${a.time || 'Just now'}</div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          activityList.innerHTML = `
+            <div style="text-align:center; padding:2rem; color:#64748b;">
+              <i class="fas fa-inbox" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+              No activity recorded yet. Complete a warning session to see data here.
+            </div>
+          `;
+        }
+
+        // Animate bars
+        setTimeout(() => {
+          document.querySelectorAll('.chart-bar, .conf-bar, .reason-bar, .breakdown-fill').forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+              bar.style.transition = 'width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+              bar.style.width = width;
+            }, 100);
+          });
+        }, 300);
+      }
+
+      // ===== INIT =====
+      document.addEventListener('DOMContentLoaded', function() {
+        // Check for pending knowledge result from index.html
+        const result = localStorage.getItem('knowledgeResult');
+        if (result) {
+          try {
+            const data = JSON.parse(result);
+            const report = loadReportData();
+            report.correct += data.correct || 0;
+            report.wrong += data.wrong || 0;
+            report.total += data.total || 0;
+            report.lastAttempt = new Date().toLocaleString();
+            report.history.push({
+              topic: data.topic || 'General',
+              correct: data.correct || 0,
+              wrong: data.wrong || 0,
+              total: data.total || 0,
+              score: data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
+              date: new Date().toLocaleString(),
+              questions: data.questions || []
+            });
+            localStorage.setItem('knowledgeReport', JSON.stringify(report));
+            localStorage.removeItem('knowledgeResult');
+            console.log('✅ Processed pending knowledge result from index.html');
+          } catch (e) {
+            console.error('Error processing knowledge result:', e);
+          }
+        }
+
+        // Also check if knowledgeReport already has data
+        updateAnalysis();
+
+        // Auto-refresh every 30 seconds
+        setInterval(updateAnalysis, 30000);
+      });
+
+      // Expose for other pages
+      window.updateAnalysis = updateAnalysis;
+      window.loadDecisionData = loadDecisionData;
+      window.saveDecisionData = saveDecisionData;
+      window.loadReportData = loadReportData;
+
+    })();
+  </script>
+
+</body>
+</html>

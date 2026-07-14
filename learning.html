@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning · Evidence‑Based Feedback</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ====== NAVIGATION WITH HAMBURGER MENU ====== -->
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-alt"></i><span>SecuFeedback</span></div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="analysis.html"><i class="fas fa-chart-pie"></i> Analytics</a>
+      <a href="dashboard.html"><i class="fas fa-dashboard"></i> Dashboard</a>
+      <a href="report.html"><i class="fas fa-file-alt"></i> Report</a>
+      <a href="learning.html" class="active"><i class="fas fa-graduation-cap"></i> Knowledge</a>
+    </div>
+  </nav>
+
+  <div class="container learning-container">
+    <!-- ===== HERO SECTION ===== -->
+    <div class="learning-hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Interactive Learning
+        </div>
+        <h1 class="hero-title">Master Browser <span>Security</span></h1>
+        <p class="hero-subtitle">Learn at your own pace with personalized recommendations based on your performance</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="levelDisplay">🌱 Not Started</span>
+          <span class="hero-stat-label">Your Level</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="accuracyDisplay">0%</span>
+          <span class="hero-stat-label">Accuracy</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value" id="topicsDisplay">0</span>
+          <span class="hero-stat-label">Topics Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PERFORMANCE SUMMARY ===== -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon" style="background:linear-gradient(135deg,rgba(74,222,128,0.2),rgba(74,222,128,0.05)); color:#4ade80;">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="summary-info">
+          <span class="summary-value" id="totalCorrect">0</span>
+          <span class="summary-label">Correct</span>
+        </div>
+        <div class="summary-trend up"><i class="fas fa-arrow-up"></i> +12%</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon" style="background:linear-gradient(135deg,rgba(248,113,113,0.2),rgba(248,113,113,0.05)); color:#f87171;">
+          <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="summary-info">
+          <span class="summary-value" id="totalWrong">0</span>
+          <span class="summary-label">Wrong/Unsure</span>
+        </div>
+        <div class="summary-trend down"><i class="fas fa-arrow-down"></i> -5%</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(251,191,36,0.05)); color:#fbbf24;">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="summary-info">
+          <span class="summary-value" id="overallAccuracy">0%</span>
+          <span class="summary-label">Accuracy</span>
+        </div>
+        <div class="summary-trend up"><i class="fas fa-arrow-up"></i> +3%</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon" style="background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(167,139,250,0.05)); color:#a78bfa;">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="summary-info">
+          <span class="summary-value" id="recommendedCount">0</span>
+          <span class="summary-label">Recommendations</span>
+        </div>
+        <div class="summary-trend up"><i class="fas fa-arrow-up"></i> +2</div>
+      </div>
+    </div>
+
+    <!-- ===== RECOMMENDED LESSONS ===== -->
+    <div class="section-card recommended-section" id="recommendedSection" style="display:none;">
+      <div class="section-header">
+        <div class="header-left">
+          <div class="header-icon" style="background:linear-gradient(135deg,rgba(251,191,36,0.2),rgba(251,191,36,0.05)); color:#fbbf24;">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>📚 Recommended Lessons</h3>
+        </div>
+        <span class="section-badge" id="recCount">0 lessons</span>
+      </div>
+      <div class="section-body">
+        <div class="recommended-grid" id="recommendedGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ALL LEARNING MODULES ===== -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="header-left">
+          <div class="header-icon" style="background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(167,139,250,0.05)); color:#a78bfa;">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <h3>All Learning Modules</h3>
+        </div>
+        <span class="section-badge">5 modules</span>
+      </div>
+      <div class="section-body">
+        <div class="modules-grid" id="modulesGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LESSON DETAIL MODAL ===== -->
+  <div class="lesson-modal" id="lessonModal">
+    <div class="lesson-modal-content">
+      <div class="lesson-modal-header">
+        <div class="lesson-modal-icon" id="lessonIcon"><i class="fas fa-certificate"></i></div>
+        <div>
+          <h2 id="lessonTitle">Lesson Title</h2>
+          <span class="lesson-difficulty" id="lessonDifficulty">Beginner</span>
+        </div>
+        <button class="lesson-modal-close" onclick="closeLesson()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="lesson-modal-body">
+        <p class="lesson-description" id="lessonDescription">Lesson description goes here.</p>
+        <div class="lesson-lessons" id="lessonLessons">
+          <!-- Lessons will be populated here -->
+        </div>
+        <div class="lesson-quiz" id="lessonQuiz">
+          <h4><i class="fas fa-question-circle"></i> Quick Quiz</h4>
+          <div id="quizQuestions">
+            <!-- Quiz questions will be populated here -->
+          </div>
+          <button class="quiz-submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+          <div class="quiz-result" id="quizResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer><i class="fas fa-shield-halved"></i> Learning · Interactive lessons (learning.html)</footer>
+
+  <script>
+    // ===== HAMBURGER MENU TOGGLE =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navLinks = document.getElementById('navLinks');
+      
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          this.classList.toggle('active');
+          navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          });
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+          }
+        });
+      }
+    });
+
+    // ===== LEARNING DATA =====
+    const learningModules = {
+      'Certificate Warnings': {
+        icon: 'fa-certificate',
+        color: '#4ade80',
+        gradient: 'linear-gradient(135deg,#4ade80,#22d3ee)',
+        description: 'Learn about SSL/TLS certificates, validation, and how to identify trusted sites.',
+        difficulty: 'Beginner',
+        lessons: [
+          { title: 'What is SSL/TLS and why it matters', content: 'SSL (Secure Sockets Layer) and TLS (Transport Layer Security) are cryptographic protocols that provide secure communication over the internet. They encrypt data in transit, ensuring that sensitive information like passwords and credit card numbers cannot be intercepted by attackers. When you see "https://" in a URL, it means the connection is secured by SSL/TLS.' },
+          { title: 'How to read certificate information', content: 'SSL certificates contain important information: the domain name, the certificate authority (CA) that issued it, the validity period, and the public key. You can view certificate details by clicking the padlock icon in your browser\'s address bar. Look for: Valid dates, issuer information, and the certificate chain.' },
+          { title: 'Common certificate errors and what they mean', content: 'Common errors include: "NET::ERR_CERT_AUTHORITY_INVALID" (the CA is not trusted), "NET::ERR_CERT_DATE_INVALID" (the certificate is expired or not yet valid), and "NET::ERR_CERT_COMMON_NAME_INVALID" (the domain name doesn\'t match the certificate).' }
+        ],
+        quiz: [
+          { question: 'What does SSL/TLS protect against?', options: ['Data interception', 'Virus infection', 'Hardware failure', 'Power outage'], correct: 0 },
+          { question: 'What does the padlock icon indicate?', options: ['The connection is encrypted', 'The website is completely safe', 'The website has no viruses', 'The website is fast'], correct: 0 }
+        ]
+      },
+      'Mixed Content': {
+        icon: 'fa-code',
+        color: '#fbbf24',
+        gradient: 'linear-gradient(135deg,#fbbf24,#f59e0b)',
+        description: 'Understand mixed content risks and how to secure your web resources.',
+        difficulty: 'Intermediate',
+        lessons: [
+          { title: 'What is mixed content and why it\'s dangerous', content: 'Mixed content occurs when a secure HTTPS page loads insecure HTTP resources (images, scripts, stylesheets). This breaks the security of the page because HTTP resources can be intercepted or modified by attackers.' },
+          { title: 'How to fix mixed content issues', content: 'Replace all HTTP URLs with HTTPS versions. If resources are from external sites, check if they offer HTTPS versions. Use protocol-relative URLs (//example.com/resource) which automatically use the same protocol as the parent page.' }
+        ],
+        quiz: [
+          { question: 'What is mixed content?', options: ['HTTP resources loaded on HTTPS pages', 'HTTPS resources loaded on HTTP pages', 'Secure content on any page', 'Encrypted resources only'], correct: 0 },
+          { question: 'Why is mixed content dangerous?', options: ['HTTP resources can be intercepted', 'It slows down the page', 'It consumes more data', 'It uses more CPU'], correct: 0 }
+        ]
+      },
+      'Phishing Warnings': {
+        icon: 'fa-exclamation-triangle',
+        color: '#f87171',
+        gradient: 'linear-gradient(135deg,#f87171,#ef4444)',
+        description: 'Learn to identify phishing attempts and protect your personal information.',
+        difficulty: 'Beginner',
+        lessons: [
+          { title: 'What is phishing and how it works', content: 'Phishing is a type of social engineering attack where attackers impersonate legitimate organizations to steal sensitive information like passwords, credit card numbers, and personal data.' },
+          { title: 'How to verify website legitimacy', content: 'Always type the URL directly into your browser. Hover over links to see the actual destination. Check for HTTPS and the padlock icon.' }
+        ],
+        quiz: [
+          { question: 'What is phishing?', options: ['A type of social engineering attack', 'A type of computer virus', 'A type of hardware failure', 'A type of network issue'], correct: 0 },
+          { question: 'How can you protect yourself from phishing?', options: ['Use 2FA', 'Click all links', 'Share your passwords', 'Ignore security warnings'], correct: 0 }
+        ]
+      },
+      'HTTPS Security': {
+        icon: 'fa-shield-alt',
+        color: '#60a5fa',
+        gradient: 'linear-gradient(135deg,#60a5fa,#3b82f6)',
+        description: 'Deep dive into HTTPS, encryption, and secure browsing practices.',
+        difficulty: 'Advanced',
+        lessons: [
+          { title: 'HTTP vs HTTPS: Understanding the difference', content: 'HTTP (Hypertext Transfer Protocol) sends data in plain text, which can be intercepted by attackers. HTTPS (HTTP Secure) uses SSL/TLS encryption to secure data in transit.' },
+          { title: 'HSTS and its role in security', content: 'HSTS (HTTP Strict Transport Security) forces browsers to use HTTPS for all connections to a website. It prevents downgrade attacks.' }
+        ],
+        quiz: [
+          { question: 'What does HTTPS use to secure data?', options: ['SSL/TLS encryption', 'Password protection', 'Firewall', 'Antivirus'], correct: 0 },
+          { question: 'What is HSTS?', options: ['Forces HTTPS', 'Blocks HTTP', 'Deletes cookies', 'Disables encryption'], correct: 0 }
+        ]
+      },
+      'Browser Security': {
+        icon: 'fa-chrome',
+        color: '#a78bfa',
+        gradient: 'linear-gradient(135deg,#a78bfa,#7c3aed)',
+        description: 'Learn about browser security features and how to use them effectively.',
+        difficulty: 'Intermediate',
+        lessons: [
+          { title: 'Browser security features overview', content: 'Modern browsers have built-in security features like: sandboxing (isolating websites), phishing protection (blocking known malicious sites), malware protection (warning about dangerous downloads), and automatic updates.' },
+          { title: 'Managing privacy and security settings', content: 'Review your browser\'s privacy and security settings regularly. Enable features like: "Do Not Track", pop-up blocking, and automatic HTTPS upgrades.' }
+        ],
+        quiz: [
+          { question: 'What is browser sandboxing?', options: ['Isolating websites from each other', 'Blocking all content', 'Speeding up browsing', 'Deleting cookies'], correct: 0 },
+          { question: 'What should you do with security settings?', options: ['Review them regularly', 'Disable them all', 'Never change them', 'Only change them once'], correct: 0 }
+        ]
+      }
+    };
+
+    // ===== DATA LOADING =====
+    function loadReportData() {
+      try {
+        const data = localStorage.getItem('knowledgeReport');
+        if (data) return JSON.parse(data);
+      } catch (e) {
+        console.error('Error loading report:', e);
+      }
+      return { correct: 0, wrong: 0, total: 0, history: [], lastAttempt: null };
+    }
+
+    // ===== PROCESS PENDING KNOWLEDGE RESULT =====
+    function processPendingResult() {
+      const result = localStorage.getItem('knowledgeResult');
+      if (result) {
+        try {
+          const data = JSON.parse(result);
+          const report = loadReportData();
+          report.correct += data.correct || 0;
+          report.wrong += data.wrong || 0;
+          report.total += data.total || 0;
+          report.lastAttempt = new Date().toLocaleString();
+          report.history.push({
+            topic: data.topic || 'General',
+            correct: data.correct || 0,
+            wrong: data.wrong || 0,
+            total: data.total || 0,
+            score: data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0,
+            date: new Date().toLocaleString(),
+            questions: data.questions || []
+          });
+          localStorage.setItem('knowledgeReport', JSON.stringify(report));
+          localStorage.removeItem('knowledgeResult');
+          console.log('✅ Processed pending knowledge result in learning.html');
+        } catch (e) {
+          console.error('Error processing knowledge result:', e);
+        }
+      }
+    }
+
+    // ===== CALCULATE TOPIC PERFORMANCE - FIXED =====
+    function calculateTopicPerformance(report) {
+      const topics = {};
+      
+      // Process history entries
+      report.history.forEach(attempt => {
+        const topic = attempt.topic || 'General';
+        if (!topics[topic]) {
+          topics[topic] = { correct: 0, total: 0 };
+        }
+        // Use the attempt's correct/total directly
+        topics[topic].correct += attempt.correct || 0;
+        topics[topic].total += attempt.total || 0;
+      });
+      
+      // Calculate scores
+      const result = {};
+      Object.keys(topics).forEach(topic => {
+        const data = topics[topic];
+        result[topic] = {
+          correct: data.correct,
+          total: data.total,
+          score: data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0
+        };
+      });
+      
+      return result;
+    }
+
+    // ===== GET RECOMMENDED TOPICS - FIXED =====
+    function getRecommendedTopics(topicPerformance) {
+      const recommended = [];
+      Object.keys(topicPerformance).forEach(topic => {
+        const data = topicPerformance[topic];
+        // Recommend if score < 70 and has at least 1 question
+        if (data.score < 70 && data.total >= 1) {
+          recommended.push({ 
+            topic: topic, 
+            score: data.score, 
+            correct: data.correct, 
+            total: data.total 
+          });
+        }
+      });
+      recommended.sort((a, b) => a.score - b.score);
+      return recommended;
+    }
+
+    // ===== OPEN LESSON =====
+    function openLesson(topic) {
+      const module = learningModules[topic];
+      if (!module) return;
+
+      const modal = document.getElementById('lessonModal');
+      document.getElementById('lessonTitle').textContent = topic;
+      document.getElementById('lessonIcon').innerHTML = `<i class="fas ${module.icon}" style="color:${module.color};"></i>`;
+      document.getElementById('lessonDifficulty').textContent = module.difficulty;
+      document.getElementById('lessonDifficulty').style.background = module.color + '20';
+      document.getElementById('lessonDifficulty').style.color = module.color;
+      document.getElementById('lessonDescription').textContent = module.description;
+
+      const lessonsContainer = document.getElementById('lessonLessons');
+      lessonsContainer.innerHTML = module.lessons.map((lesson, index) => `
+        <div class="lesson-item" onclick="toggleLesson(${index})">
+          <div class="lesson-item-header">
+            <span class="lesson-number">${index + 1}</span>
+            <span class="lesson-title">${lesson.title}</span>
+            <span class="lesson-toggle"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="lesson-content" id="lessonContent${index}">
+            <p>${lesson.content}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const quizContainer = document.getElementById('quizQuestions');
+      quizContainer.innerHTML = module.quiz.map((q, index) => `
+        <div class="quiz-question">
+          <p><strong>${index + 1}.</strong> ${q.question}</p>
+          <div class="quiz-options">
+            ${q.options.map((opt, optIndex) => `
+              <label>
+                <input type="radio" name="quiz${index}" value="${optIndex}" />
+                ${opt}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('quizResult').textContent = '';
+      document.getElementById('quizResult').className = 'quiz-result';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function toggleLesson(index) {
+      const content = document.getElementById('lessonContent' + index);
+      const toggleIcon = content.closest('.lesson-item').querySelector('.lesson-toggle i');
+      if (content.classList.contains('open')) {
+        content.classList.remove('open');
+        toggleIcon.className = 'fas fa-chevron-down';
+      } else {
+        content.classList.add('open');
+        toggleIcon.className = 'fas fa-chevron-up';
+      }
+    }
+
+    function closeLesson() {
+      document.getElementById('lessonModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ===== SUBMIT QUIZ =====
+    function submitQuiz() {
+      const topic = document.getElementById('lessonTitle').textContent;
+      const module = learningModules[topic];
+      if (!module) return;
+
+      let correct = 0;
+      let total = module.quiz.length;
+
+      module.quiz.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="quiz${index}"]:checked`);
+        if (selected && parseInt(selected.value) === q.correct) correct++;
+      });
+
+      const result = document.getElementById('quizResult');
+      if (correct === total) {
+        result.innerHTML = `<i class="fas fa-check-circle" style="color:#4ade80;"></i> Perfect! You got all ${total} questions correct! 🎉`;
+        result.className = 'quiz-result perfect';
+      } else if (correct >= total / 2) {
+        result.innerHTML = `<i class="fas fa-check-circle" style="color:#fbbf24;"></i> Good job! You got ${correct}/${total} correct. 💪`;
+        result.className = 'quiz-result good';
+      } else {
+        result.innerHTML = `<i class="fas fa-exclamation-circle" style="color:#f87171;"></i> You got ${correct}/${total} correct. Review the lessons! 📚`;
+        result.className = 'quiz-result needs-work';
+      }
+    }
+
+    // ===== RENDER LEARNING - FULLY FIXED =====
+    function renderLearning() {
+      // Process any pending results first
+      processPendingResult();
+      
+      const report = loadReportData();
+      const totalCorrect = report.correct || 0;
+      const totalWrong = report.wrong || 0;
+      const totalQuestions = report.total || 0;
+      const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+
+      // Update summary stats
+      document.getElementById('totalCorrect').textContent = totalCorrect;
+      document.getElementById('totalWrong').textContent = totalWrong;
+      document.getElementById('overallAccuracy').textContent = accuracy + '%';
+      document.getElementById('accuracyDisplay').textContent = accuracy + '%';
+
+      // Calculate topic performance
+      const topicPerformance = calculateTopicPerformance(report);
+      
+      // Get recommendations
+      const recommended = getRecommendedTopics(topicPerformance);
+      document.getElementById('recommendedCount').textContent = recommended.length;
+      document.getElementById('recCount').textContent = recommended.length + ' lessons';
+
+      // Determine level
+      const levelDisplay = document.getElementById('levelDisplay');
+      if (totalQuestions === 0) levelDisplay.textContent = '🌱 Not Started';
+      else if (accuracy >= 80) levelDisplay.textContent = '🌟 Advanced';
+      else if (accuracy >= 60) levelDisplay.textContent = '📚 Intermediate';
+      else if (accuracy >= 30) levelDisplay.textContent = '🌱 Beginner';
+      else levelDisplay.textContent = '💪 Novice';
+
+      // Count completed topics (score >= 70)
+      const completedTopics = Object.keys(topicPerformance).filter(t => {
+        const data = topicPerformance[t];
+        return data.total > 0 && data.score >= 70;
+      }).length;
+      document.getElementById('topicsDisplay').textContent = completedTopics;
+
+      // Show recommended section
+      const recommendedSection = document.getElementById('recommendedSection');
+      if (recommended.length > 0) {
+        recommendedSection.style.display = 'block';
+        const recommendedGrid = document.getElementById('recommendedGrid');
+        recommendedGrid.innerHTML = recommended.map(rec => {
+          const module = learningModules[rec.topic];
+          if (!module) return '';
+          return `
+            <div class="rec-card">
+              <div class="rec-card-header">
+                <div class="rec-icon" style="background:${module.color}20; color:${module.color};">
+                  <i class="fas ${module.icon}"></i>
+                </div>
+                <div class="rec-info">
+                  <h4>${rec.topic}</h4>
+                  <span class="rec-score" style="color:${rec.score >= 70 ? '#4ade80' : rec.score >= 40 ? '#fbbf24' : '#f87171'};">${rec.score}%</span>
+                </div>
+              </div>
+              <p class="rec-description">${module.description}</p>
+              <button class="rec-btn" onclick="openLesson('${rec.topic}')">
+                <i class="fas fa-play"></i> Start Learning
+              </button>
+            </div>
+          `;
+        }).join('');
+      } else {
+        recommendedSection.style.display = 'none';
+      }
+
+      // Render all modules
+      const modulesGrid = document.getElementById('modulesGrid');
+      modulesGrid.innerHTML = Object.keys(learningModules).map(topic => {
+        const module = learningModules[topic];
+        const performance = topicPerformance[topic] || { correct: 0, total: 0, score: 0 };
+        const isCompleted = performance.score >= 70 && performance.total >= 1;
+        const isRecommended = recommended.some(r => r.topic === topic);
+        return `
+          <div class="module-card ${isCompleted ? 'completed' : ''} ${isRecommended ? 'recommended' : ''}">
+            <div class="module-card-icon" style="background:${module.color}20; color:${module.color};">
+              <i class="fas ${module.icon}"></i>
+            </div>
+            <div class="module-card-info">
+              <h4>${topic} ${isRecommended ? '⭐' : ''}</h4>
+              <p>${module.description}</p>
+              <div class="module-meta">
+                <span><i class="fas fa-book"></i> ${module.lessons.length} lessons</span>
+                <span class="module-status ${isCompleted ? 'completed' : 'not-started'}">
+                  ${isCompleted ? '✅ Completed' : '📖 Not Started'}
+                </span>
+                ${performance.total > 0 ? `<span class="module-score">${performance.score}%</span>` : ''}
+              </div>
+            </div>
+            <button class="module-btn" onclick="openLesson('${topic}')">
+              <i class="fas ${isCompleted ? 'fa-redo' : 'fa-play'}"></i> ${isCompleted ? 'Review' : 'Start'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', function() {
+      renderLearning();
+      
+      // Auto-refresh every 10 seconds
+      setInterval(function() {
+        renderLearning();
+      }, 10000);
+
+      // Listen for storage events from other tabs
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'knowledgeReport' || e.key === 'knowledgeResult') {
+          renderLearning();
+        }
+      });
+    });
+
+    // ===== EXPOSE GLOBALS =====
+    window.openLesson = openLesson;
+    window.closeLesson = closeLesson;
+    window.toggleLesson = toggleLesson;
+    window.submitQuiz = submitQuiz;
+    window.renderLearning = renderLearning;
+
+    document.getElementById('lessonModal').addEventListener('click', function(e) {
+      if (e.target === this) closeLesson();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeLesson();
+    });
+  </script>
+ 
+</body>
+</html>
